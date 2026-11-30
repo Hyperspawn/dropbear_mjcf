@@ -4,6 +4,30 @@
 
 [![code: PolyForm Noncommercial](https://img.shields.io/badge/code-PolyForm%20Noncommercial%201.0-1f6feb)](LICENSE) [![assets: CC BY-NC-SA 4.0](https://img.shields.io/badge/assets-CC%20BY--NC--SA%204.0-8250df)](LICENSE-ASSETS)
 
+## Dropbear by version (serial models)
+
+<p align="center"><img src="serial/dropbear_v2.png" width="55%" alt="The v2 serial model in MuJoCo"></p>
+
+```bash
+pip install mujoco
+python -m mujoco.viewer --mjcf serial/scene_v2.xml      # look at it
+python serial/check.py                                 # load all three, hold the standing pose for 2 s
+```
+
+| File | Version | Motors (legs · arms) | Use |
+|---|---|---|---|
+| `dropbear_v2.xml` | **v2** (Nov 2026) | X8-120 hips, X10-200 knees, X6-60 ankles · X10-200 / X8-120 shoulders, X8-120 elbows | the robot being built next |
+| `dropbear_v1_1.xml` | v1.1 | CEM-60 hip roll, hip pitch, knee (Build A) · X10 1:7 / X8 Pro | the robot today |
+| `dropbear_v1.xml` | v1 | X10-S2 1:35 (the 2025 CAD) · X10 1:7 / X8 Pro | the original design |
+
+These are **serial** models: the robot's 27 closed loops (knee and elbow four-bars, the parallel ankle, the head's
+Stewart platform) are collapsed into 22 actuated joints, so any simulator that takes a tree can load them. Each version
+sets the joint armature, effort limits and position servos from its motors' datasheets; kinematics and masses are
+the CAD's (56.2 kg) in all three. The full closed-loop plant, with the motor-twin dynamics the policies are trained on,
+is the USD in [dropbear-wbc](https://github.com/Hyperspawn/dropbear-wbc). These files are generated there
+(`tools/export_serial_hw.py`) and copied here; `dropbear_<version>.json` lists each joint's surrogate parameters.
+
+The rest of this page describes the 2025 MJCF models (`dropbear_mjcf.xml` and friends).
 
 A comprehensive MuJoCo MJCF (MuJoCo Modeling XML Format) model of the Dropbear humanoid robot, featuring detailed mechanical components, electronics, and a complete simulation environment.
 

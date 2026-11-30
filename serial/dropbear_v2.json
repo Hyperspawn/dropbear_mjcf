@@ -1,0 +1,401 @@
+{
+ "schema": "dropbear-serial-hw-surrogate-v1",
+ "source_xml_sha256": "1564a82c6fcc7f105bddcc10c8b20cb232562aaf7ebe6c9553121dc028ca56fb",
+ "map": "final_2026_11_29",
+ "profile": "hw_final",
+ "method": "J = dm/ds at standing_semantic_pos; effort = sum|J| x peak|rated; velocity = min no_load/|J|; armature = sum J^2 rotor N^2; kp/kd = sum J^2 HW_GAINS",
+ "joints": {
+  "left_hip_pitch": {
+   "effort_peak": 141.18653536184797,
+   "effort_rated": 50.591841837995524,
+   "velocity": 16.79598929180569,
+   "armature": 0.05774169793432719,
+   "kp": 198.67417591358142,
+   "kd": 5.005104027458368,
+   "motors": {
+    "PG_left_leg_pitch": "RMD-X8-P20-120-V4",
+    "PG_left_leg_roll": "RMD-X8-P20-120-V4",
+    "LL_hip_joint": "RMD-X8-P20-120-V4"
+   }
+  },
+  "left_hip_roll": {
+   "effort_peak": 134.25807848572362,
+   "effort_rated": 48.10914479071763,
+   "velocity": 16.65874077655164,
+   "armature": 0.05758192915721592,
+   "kp": 149.75517932466315,
+   "kd": 4.991255121409723,
+   "motors": {
+    "PG_left_leg_pitch": "RMD-X8-P20-120-V4",
+    "PG_left_leg_roll": "RMD-X8-P20-120-V4",
+    "LL_hip_joint": "RMD-X8-P20-120-V4"
+   }
+  },
+  "left_hip_yaw": {
+   "effort_peak": 152.40955567817792,
+   "effort_rated": 54.61342411801376,
+   "velocity": 16.911302396194117,
+   "armature": 0.05776836990886793,
+   "kp": 151.75489315623136,
+   "kd": 5.0074159789937385,
+   "motors": {
+    "PG_left_leg_pitch": "RMD-X8-P20-120-V4",
+    "PG_left_leg_roll": "RMD-X8-P20-120-V4",
+    "LL_hip_joint": "RMD-X8-P20-120-V4"
+   }
+  },
+  "left_shoulder_pitch": {
+   "effort_peak": 170.0046295485342,
+   "effort_rated": 60.0016624532967,
+   "velocity": 8.377580332174757,
+   "armature": 0.06760000133206608,
+   "kp": 80.00000155043399,
+   "kd": 3.000000058321876,
+   "motors": {
+    "LH_yaw": "RMD-X10-P20-200-V4.1"
+   }
+  },
+  "left_shoulder_roll": {
+   "effort_peak": 120.00014370874726,
+   "effort_rated": 43.000053708923865,
+   "velocity": 16.54572113859081,
+   "armature": 0.05768281618772195,
+   "kp": 50.00000102970088,
+   "kd": 2.0000000411879917,
+   "motors": {
+    "LH_pitch": "RMD-X8-P20-120-V4"
+   }
+  },
+  "left_shoulder_yaw": {
+   "effort_peak": 25.000626966354623,
+   "effort_rated": 10.00022464439826,
+   "velocity": 16.755199545624073,
+   "armature": 0.02754000149521529,
+   "kp": 50.00000271317498,
+   "kd": 2.0000001085269985,
+   "motors": {
+    "LH_roll": "RMD-X8-Pro-V2-1:9"
+   }
+  },
+  "left_knee": {
+   "effort_peak": 94.88617025542933,
+   "effort_rated": 33.48923656073977,
+   "velocity": 15.009444113863173,
+   "armature": 0.021059821684020104,
+   "kp": 155.76791186405404,
+   "kd": 1.5576791186405403,
+   "motors": {
+    "LL_knee_actuator_joint": "RMD-X10-P20-200-V4.1"
+   }
+  },
+  "left_ankle_pitch": {
+   "effort_peak": 133.9693448808821,
+   "effort_rated": 44.65644829362736,
+   "velocity": 14.190268740876153,
+   "armature": 0.06496934606090837,
+   "kp": 204.7438086406127,
+   "kd": 10.237190432030635,
+   "motors": {
+    "LL_Revolute67": "RMD-X6-P20-60-V4",
+    "LL_Revolute81": "RMD-X6-P20-60-V4"
+   }
+  },
+  "left_ankle_roll": {
+   "effort_peak": 176.44982197747515,
+   "effort_rated": 58.81660732582505,
+   "velocity": 10.717923138763684,
+   "armature": 0.1129264004016436,
+   "kp": 355.8752352629738,
+   "kd": 17.79376176314869,
+   "motors": {
+    "LL_Revolute67": "RMD-X6-P20-60-V4",
+    "LL_Revolute81": "RMD-X6-P20-60-V4"
+   }
+  },
+  "left_elbow": {
+   "effort_peak": 24.91247597522034,
+   "effort_rated": 8.926970557787287,
+   "velocity": 79.69848356476695,
+   "armature": 0.0024860951142453166,
+   "kp": 2.1549703444997585,
+   "kd": 0.08619881377999035,
+   "motors": {
+    "LH_elbow_joint": "RMD-X8-P20-120-V4"
+   }
+  },
+  "left_wrist_roll": {
+   "effort_peak": 25.00000039130053,
+   "effort_rated": 10.000000156520212,
+   "velocity": 16.755199737747258,
+   "armature": 0.027540000862113338,
+   "kp": 50.00000156520213,
+   "kd": 2.0000000626080854,
+   "motors": {
+    "LH_wrist_roll": "RMD-X8-Pro-V2-1:9"
+   }
+  },
+  "right_hip_pitch": {
+   "effort_peak": 141.39344726649966,
+   "effort_rated": 50.665985270495725,
+   "velocity": 16.79371772808747,
+   "armature": 0.057761791568448795,
+   "kp": 198.73955502609326,
+   "kd": 5.006845762333964,
+   "motors": {
+    "PG_right_leg_pitch": "RMD-X8-P20-120-V4",
+    "PG_right_leg_roll": "RMD-X8-P20-120-V4",
+    "RL_hip_joint": "RMD-X8-P20-120-V4"
+   }
+  },
+  "right_hip_roll": {
+   "effort_peak": 134.60842656287636,
+   "effort_rated": 48.2346861850307,
+   "velocity": 16.645275993343887,
+   "armature": 0.05769646506603857,
+   "kp": 150.0537350565443,
+   "kd": 5.001183200407139,
+   "motors": {
+    "PG_right_leg_pitch": "RMD-X8-P20-120-V4",
+    "PG_right_leg_roll": "RMD-X8-P20-120-V4",
+    "RL_hip_joint": "RMD-X8-P20-120-V4"
+   }
+  },
+  "right_hip_yaw": {
+   "effort_peak": 151.403232981796,
+   "effort_rated": 54.252825151810235,
+   "velocity": 16.91497763847753,
+   "armature": 0.05763214348237144,
+   "kp": 151.38658117951303,
+   "kd": 4.995607745770682,
+   "motors": {
+    "PG_right_leg_pitch": "RMD-X8-P20-120-V4",
+    "PG_right_leg_roll": "RMD-X8-P20-120-V4",
+    "RL_hip_joint": "RMD-X8-P20-120-V4"
+   }
+  },
+  "right_shoulder_pitch": {
+   "effort_peak": 170.00503836815034,
+   "effort_rated": 60.00180552448778,
+   "velocity": 8.37758028482699,
+   "armature": 0.06760000211465234,
+   "kp": 80.00000247042111,
+   "kd": 3.000000092860671,
+   "motors": {
+    "RH_yaw": "RMD-X10-P20-200-V4.1"
+   }
+  },
+  "right_shoulder_roll": {
+   "effort_peak": 120.00028395613043,
+   "effort_rated": 43.000104671856974,
+   "velocity": 16.545719834657287,
+   "armature": 0.057682825279714564,
+   "kp": 50.00000891094061,
+   "kd": 2.0000003564374005,
+   "motors": {
+    "RH_pitch": "RMD-X8-P20-120-V4"
+   }
+  },
+  "right_shoulder_yaw": {
+   "effort_peak": 25.001302775200752,
+   "effort_rated": 10.000466022724789,
+   "velocity": 16.755200185741494,
+   "armature": 0.02753999939480769,
+   "kp": 49.999998896138855,
+   "kd": 1.9999999558454045,
+   "motors": {
+    "RH_roll": "RMD-X8-Pro-V2-1:9"
+   }
+  },
+  "right_knee": {
+   "effort_peak": 93.6943174888144,
+   "effort_rated": 33.068582643110965,
+   "velocity": 15.200374022655089,
+   "armature": 0.020534085078455545,
+   "kp": 151.87932750336944,
+   "kd": 1.5187932750336943,
+   "motors": {
+    "RL_knee_actuator_joint": "RMD-X10-P20-200-V4.1"
+   }
+  },
+  "right_ankle_pitch": {
+   "effort_peak": 134.0955422393636,
+   "effort_rated": 44.69851407978787,
+   "velocity": 14.053843376088745,
+   "armature": 0.06530945850787843,
+   "kp": 205.81563592502846,
+   "kd": 10.290781796251423,
+   "motors": {
+    "RL_Revolute67": "RMD-X6-P20-60-V4",
+    "RL_Revolute81": "RMD-X6-P20-60-V4"
+   }
+  },
+  "right_ankle_roll": {
+   "effort_peak": 176.72840528398848,
+   "effort_rated": 58.90946842799616,
+   "velocity": 10.71069804319259,
+   "armature": 0.11324397728712315,
+   "kp": 356.87604418305057,
+   "kd": 17.84380220915253,
+   "motors": {
+    "RL_Revolute67": "RMD-X6-P20-60-V4",
+    "RL_Revolute81": "RMD-X6-P20-60-V4"
+   }
+  },
+  "right_elbow": {
+   "effort_peak": 23.67548403753861,
+   "effort_rated": 8.483715113451334,
+   "velocity": 83.86255393641228,
+   "armature": 0.0022453378006612496,
+   "kp": 1.9462796680963383,
+   "kd": 0.07785118672385354,
+   "motors": {
+    "RH_elbow_joint": "RMD-X8-P20-120-V4"
+   }
+  },
+  "right_wrist_roll": {
+   "effort_peak": 25.000000500202894,
+   "effort_rated": 10.000000200081159,
+   "velocity": 16.755199664760024,
+   "armature": 0.027540001102047035,
+   "kp": 50.000002000811605,
+   "kd": 2.000000080032464,
+   "motors": {
+    "RH_wrist_roll": "RMD-X8-Pro-V2-1:9"
+   }
+  }
+ },
+ "legacy": {
+  "left_hip_pitch": {
+   "effort": 235.3108922697466,
+   "kp": 150.15312082375104,
+   "kd": 5.005104027458368,
+   "armature": 0.010010208054916736
+  },
+  "left_hip_roll": {
+   "effort": 223.76346414287272,
+   "kp": 149.7376536422917,
+   "kd": 4.991255121409723,
+   "armature": 0.009982510242819447
+  },
+  "left_hip_yaw": {
+   "effort": 254.01592613029655,
+   "kp": 150.22247936981213,
+   "kd": 5.0074159789937385,
+   "armature": 0.010014831957987478
+  },
+  "left_shoulder_pitch": {
+   "effort": 40.00165065117212,
+   "kp": 50.000000996111474,
+   "kd": 2.000000039844459,
+   "armature": 0.010000000199222295
+  },
+  "left_shoulder_roll": {
+   "effort": 40.00012039926411,
+   "kp": 50.00000102969438,
+   "kd": 2.000000041187775,
+   "armature": 0.010000000205938877
+  },
+  "left_shoulder_yaw": {
+   "effort": 40.0002089967389,
+   "kp": 50.0000027131749,
+   "kd": 2.000000108526996,
+   "armature": 0.010000000542634979
+  },
+  "left_knee": {
+   "effort": 167.44618280369883,
+   "kp": 62.30716474562161,
+   "kd": 3.7384298847372968,
+   "armature": 0.0031153582372810806
+  },
+  "left_ankle_pitch": {
+   "effort": 178.62579317450945,
+   "kp": 204.7438086406127,
+   "kd": 10.237190432030635,
+   "armature": 0.025592976080076588
+  },
+  "left_ankle_roll": {
+   "effort": 235.2664293033002,
+   "kp": 355.8752352629738,
+   "kd": 17.79376176314869,
+   "armature": 0.04448440440787173
+  },
+  "left_elbow": {
+   "effort": 8.304158658406779,
+   "kp": 2.1549703444997585,
+   "kd": 0.08619881377999035,
+   "armature": 0.00043099406889995174
+  },
+  "left_wrist_roll": {
+   "effort": 40.00000062608085,
+   "kp": 50.00000156520213,
+   "kd": 2.0000000626080854,
+   "armature": 0.010000000313040427
+  },
+  "right_hip_pitch": {
+   "effort": 235.65574544416612,
+   "kp": 150.20537287001892,
+   "kd": 5.006845762333964,
+   "armature": 0.010013691524667927
+  },
+  "right_hip_roll": {
+   "effort": 224.34737760479396,
+   "kp": 150.03549601221414,
+   "kd": 5.001183200407139,
+   "armature": 0.010002366400814278
+  },
+  "right_hip_yaw": {
+   "effort": 252.33872163632668,
+   "kp": 149.86823237312043,
+   "kd": 4.995607745770682,
+   "armature": 0.009991215491541363
+  },
+  "right_shoulder_pitch": {
+   "effort": 40.001682943533936,
+   "kp": 50.000001576995174,
+   "kd": 2.0000000630798067,
+   "armature": 0.010000000315399033
+  },
+  "right_shoulder_roll": {
+   "effort": 40.00019529883709,
+   "kp": 50.00000891090702,
+   "kd": 2.0000003564362805,
+   "armature": 0.010000001782181404
+  },
+  "right_shoulder_yaw": {
+   "effort": 40.000419479938365,
+   "kp": 49.99999889611638,
+   "kd": 1.999999955844655,
+   "armature": 0.009999999779223275
+  },
+  "right_knee": {
+   "effort": 165.34291321555483,
+   "kp": 60.75173100134778,
+   "kd": 3.6451038600808667,
+   "armature": 0.003037586550067389
+  },
+  "right_ankle_pitch": {
+   "effort": 178.79405631915148,
+   "kp": 205.81563592502846,
+   "kd": 10.290781796251423,
+   "armature": 0.025726954490628555
+  },
+  "right_ankle_roll": {
+   "effort": 235.63787371198464,
+   "kp": 356.87604418305057,
+   "kd": 17.84380220915253,
+   "armature": 0.04460950552288132
+  },
+  "right_elbow": {
+   "effort": 7.891828012512869,
+   "kp": 1.9462796680963383,
+   "kd": 0.07785118672385354,
+   "armature": 0.0003892559336192677
+  },
+  "right_wrist_roll": {
+   "effort": 40.000000800324635,
+   "kp": 50.000002000811605,
+   "kd": 2.000000080032464,
+   "armature": 0.010000000400162322
+  }
+ }
+}
