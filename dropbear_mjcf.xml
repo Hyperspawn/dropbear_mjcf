@@ -1,6 +1,6 @@
 <mujoco model="hyperspawn_dropbear_humanoid">
   <option iterations="50" timestep="0.001" solver="PGS" gravity="0 0 -9.81" />
-
+  <size memory="256M"/>
   <compiler angle="radian" meshdir="meshes" eulerseq="zyx" autolimits="true" />
 
   <default>
@@ -710,26 +710,26 @@
     <light name="front_light" directional="false" diffuse=".4 .35 .3" specular="0.4 0.35 0.3" pos="0 4 7" dir="0 -1 -1"/>
 
     <!-- floor, roof and outside -->
-    <geom class='scene' name="skyline" mesh="skyline" pos="0 0 -3" type="mesh" rgba=".3 .3 .27 1" euler="0 0 0" material="MatWindow"/>
+    <!-- <geom class='scene' name="skyline" mesh="skyline" pos="0 0 -3" type="mesh" rgba=".3 .3 .27 1" euler="0 0 0" material="MatWindow"/> -->
     <geom class='scene' name="floor" pos="0 0 0.0001" size="12 12 .1" conaffinity="1" contype="1" type="plane" material="MatPlane" condim="3"/>
-    <geom class='scene' name="roof" type="plane" pos="0 0 8" size="12 12 .2" material="MatMetal" euler="3.14 0 0" contype="0" conaffinity="0"/>
+    <!-- <geom class='scene' name="roof" type="plane" pos="0 0 8" size="12 12 .2" material="MatMetal" euler="3.14 0 0" contype="0" conaffinity="0"/> -->
 
     <!-- walls -->
-    <geom class='scene' mesh="wall" pos="0 10 0" type="mesh" material="MatMetal"/>
+    <!-- <geom class='scene' mesh="wall" pos="0 10 0" type="mesh" material="MatMetal"/>
     <geom class='scene' type="box" pos="0 10 3.5" size="5 .01 3.5" material="MatGlass"/>
     <geom class='scene' mesh="wall" pos="0 -10 0" type="mesh" material="MatMetal" euler="0 0 -3.14"/>
     <geom class='scene' type="box" pos="0 -10 3.5" size="5 .01 3.5" material="MatGlass"/>
     <geom class='scene' mesh="wall" pos="10 0 0" type="mesh" material="MatMetal" euler="0 0 -1.57"/>
     <geom class='scene' type="box" pos="10 0 3.5" size=".01 5 3.5" material="MatGlass"/>
     <geom class='scene' mesh="wall" pos="-10 0 0" type="mesh" material="MatMetal" euler="0 0 1.57"/>
-    <geom class='scene' type="box" pos="-10 0 3.5" size=".01 5 3.5" material="MatGlass"/>
+    <geom class='scene' type="box" pos="-10 0 3.5" size=".01 5 3.5" material="MatGlass"/> -->
 
 
     <!-- <light directional="true" diffuse="0.4 0.4 0.4" specular="0.1 0.1 0.1" pos="0 0 5.0" dir="0 0 -1" castshadow="false" />
     <light directional="true" diffuse="0.6 0.6 0.6" specular="0.2 0.2 0.2" pos="0 0 4" dir="0 0 -1" />
     <geom name="ground" type="plane" pos="0 0 0" size="100 100 0.001" quat="1 0 0 0" material="matplane" condim="3" conaffinity="15" />
   -->
-    <camera name="fixed" pos="0 -3.0 0.5196736699874179" xyaxes="1 0 0 0 0 1" />
+    <camera name="fixed" pos="0 -3 0.52" zaxis="0 1 0" />
     <camera name="track" mode="trackcom" pos="0 -3.0 0.5196736699874179" xyaxes="1 0 0 0 0 1" />
     <body name="root" pos="0 0 0.019673669987417958" quat="1 0 0 0">
       <freejoint name="root" />
@@ -2477,41 +2477,60 @@
     </body>
   </worldbody>
 
+  <equality>
+    <!-- Stewart Platform Head Connections -->
+    <!-- Connect the tops of the 5 disconnected Stewart platform legs to the head platform -->
+    <!-- Leg 2 (Joint2) connection -->
+    <weld body1="head_10mm-ujoint-base__4__1" body2="head_u-joint-center__8__1" solref="0.02 1" solimp=".95 .95 .01" />
+    <!-- Leg 3 (Joint3) connection -->
+    <weld body1="head_10mm-ujoint-base__2__1" body2="head_u-joint-center__8__1" solref="0.02 1" solimp=".95 .95 .01" />
+    <!-- Leg 4 (Joint4) connection -->
+    <weld body1="head_10mm-ujoint-base__1__1" body2="head_u-joint-center__8__1" solref="0.02 1" solimp=".95 .95 .01" />
+    <!-- Leg 5 (Joint5) connection -->
+    <weld body1="head_10mm-ujoint-base_1" body2="head_u-joint-center__8__1" solref="0.02 1" solimp=".95 .95 .01" />
+    <!-- Leg 6 (Joint6) connection -->
+    <weld body1="head_10mm-ujoint-base__5__1" body2="head_u-joint-center__8__1" solref="0.02 1" solimp=".95 .95 .01" />
+  </equality>
+
   <actuator>
     <!-- Left Hand-->
-    <motor name="LH_yaw" joint="LH_yaw" ctrllimited="true" ctrlrange="-10 10" gear="1" />
-    <motor name="LH_pitch" joint="LH_pitch" ctrllimited="true" ctrlrange="-100 100" gear="1" />
-    <motor name="LH_roll" joint="LH_roll" ctrllimited="true" ctrlrange="-100 100" gear="1" />
-    <motor name="LH_elbow_joint" joint="LH_elbow_joint" ctrllimited="true" ctrlrange="-100 100" gear="1" />
-    <motor name="LH_wrist_roll" joint="LH_wrist_roll" ctrllimited="true" ctrlrange="-100 100" gear="1" />
-    <!-- Extra joints cuz Mujoco cant handle close loop mechanism
+    <motor name="LH_yaw" joint="LH_yaw" ctrllimited="true" ctrlrange="-10 10" gear="100" />
+    <motor name="LH_pitch" joint="LH_pitch" ctrllimited="true" ctrlrange="-100 100" gear="100" />
+    <motor name="LH_roll" joint="LH_roll" ctrllimited="true" ctrlrange="-100 100" gear="100" />
+    <motor name="LH_elbow_joint" joint="LH_elbow_joint" ctrllimited="true" ctrlrange="-100 100" gear="100" />
+    <motor name="LH_wrist_roll" joint="LH_wrist_roll" ctrllimited="true" ctrlrange="-100 100" gear="100" />
+
+    <!-- Extra joints cuz Mujoco cant handle close loop mechanism -->
     <motor name="LH_Revolute41" joint="LH_Revolute41" ctrllimited="true" ctrlrange="-100 100" gear="1" />
     <motor name="LH_Revolute42" joint="LH_Revolute42" ctrllimited="true" ctrlrange="-100 100" gear="1" />
     <motor name="LH_Revolute32" joint="LH_Revolute32" ctrllimited="true" ctrlrange="-100 100" gear="1" />
     <motor name="LH_Revolute33" joint="LH_Revolute33" ctrllimited="true" ctrlrange="-100 100" gear="1" />
     <motor name="LH_Revolute43" joint="LH_Revolute43" ctrllimited="true" ctrlrange="-100 100" gear="1" />
     <motor name="LH_Revolute44" joint="LH_Revolute44" ctrllimited="true" ctrlrange="-100 100" gear="1" /> 
-    -->
+
+
     <!-- Right Hand-->
-    <motor name="RH_yaw" joint="RH_yaw" ctrllimited="true" ctrlrange="-10 10" gear="1" />
-    <motor name="RH_pitch" joint="RH_pitch" ctrllimited="true" ctrlrange="-100 100" gear="1" />
-    <motor name="RH_roll" joint="RH_roll" ctrllimited="true" ctrlrange="-100 100" gear="1" />
-    <motor name="RH_elbow_joint" joint="RH_elbow_joint" ctrllimited="true" ctrlrange="-100 100" gear="1" />
-    <motor name="RH_wrist_roll" joint="RH_wrist_roll" ctrllimited="true" ctrlrange="-100 100" gear="1" />
-    <!-- Extra joints cuz Mujoco cant handle close loop mechanism
+    <motor name="RH_yaw" joint="RH_yaw" ctrllimited="true" ctrlrange="-10 10" gear="100" />
+    <motor name="RH_pitch" joint="RH_pitch" ctrllimited="true" ctrlrange="-100 100" gear="100" />
+    <motor name="RH_roll" joint="RH_roll" ctrllimited="true" ctrlrange="-100 100" gear="100" />
+    <motor name="RH_elbow_joint" joint="RH_elbow_joint" ctrllimited="true" ctrlrange="-100 100" gear="100" />
+    <motor name="RH_wrist_roll" joint="RH_wrist_roll" ctrllimited="true" ctrlrange="-100 100" gear="100" />
+
+    <!-- Extra joints cuz Mujoco cant handle close loop mechanism -->
     <motor name="RH_Revolute41" joint="RH_Revolute41" ctrllimited="true" ctrlrange="-100 100" gear="1" />
     <motor name="RH_Revolute42" joint="RH_Revolute42" ctrllimited="true" ctrlrange="-100 100" gear="1" />
     <motor name="RH_Revolute32" joint="RH_Revolute32" ctrllimited="true" ctrlrange="-100 100" gear="1" />
     <motor name="RH_Revolute33" joint="RH_Revolute33" ctrllimited="true" ctrlrange="-100 100" gear="1" />
     <motor name="RH_Revolute43" joint="RH_Revolute43" ctrllimited="true" ctrlrange="-100 100" gear="1" />
     <motor name="RH_Revolute44" joint="RH_Revolute44" ctrllimited="true" ctrlrange="-100 100" gear="1" />
-    -->
-    <!-- Right Leg Pelvis and knee joints-->
-    <motor name="PG_right_leg_pitch" joint="PG_right_leg_pitch" ctrllimited="true" ctrlrange="-10 10" gear="1" />
-    <motor name="PG_right_leg_roll" joint="PG_right_leg_roll" ctrllimited="true" ctrlrange="-10 10" gear="1" />
-    <motor name="RL_hip_joint" joint="RL_hip_joint" ctrllimited="true" ctrlrange="-10 10" gear="1" />
-    <motor name="RL_knee_actuator_joint" joint="RL_knee_actuator_joint" ctrllimited="true" ctrlrange="-100 100" gear="1" />
-    <!-- Extra joints cuz Mujoco cant handle close loop mechanism
+    
+    <!-- Right Leg Pelvis and knee joints -->
+    <motor name="PG_right_leg_pitch" joint="PG_right_leg_pitch" ctrllimited="true" ctrlrange="-10 10" gear="100" />
+    <motor name="PG_right_leg_roll" joint="PG_right_leg_roll" ctrllimited="true" ctrlrange="-10 10" gear="100" />
+    <motor name="RL_hip_joint" joint="RL_hip_joint" ctrllimited="true" ctrlrange="-10 10" gear="100" />
+    <motor name="RL_knee_actuator_joint" joint="RL_knee_actuator_joint" ctrllimited="true" ctrlrange="-100 100" gear="100" />
+
+    <!-- Extra joints cuz Mujoco cant handle close loop mechanism -->
     <motor name="RL_Revolute28" joint="RL_Revolute28" ctrllimited="true" ctrlrange="-1 1" gear="1" />
     <motor name="RL_Revolute29" joint="RL_Revolute29" ctrllimited="true" ctrlrange="-1 1" gear="1" />
     <motor name="RL_Revolute37" joint="RL_Revolute37" ctrllimited="true" ctrlrange="-1 1" gear="1" />
@@ -2530,41 +2549,42 @@
     <motor name="RL_Revolute89" joint="RL_Revolute89" ctrllimited="true" ctrlrange="-1 1" gear="1" />
     <motor name="RL_Revolute48" joint="RL_Revolute48" ctrllimited="true" ctrlrange="-1 1" gear="1" />
     <motor name="RL_Revolute49" joint="RL_Revolute49" ctrllimited="true" ctrlrange="-1 1" gear="1" />
-    -->
-    <motor name="PG_left_leg_pitch" joint="PG_left_leg_pitch" ctrllimited="true" ctrlrange="-10 10" gear="1" />
-    <motor name="PG_left_leg_roll" joint="PG_left_leg_roll" ctrllimited="true" ctrlrange="-10 10" gear="1" />
+    
+    <!-- Left Leg Pelvis and knee joints -->
+    <motor name="PG_left_leg_pitch" joint="PG_left_leg_pitch" ctrllimited="true" ctrlrange="-10 10" gear="100" />
+    <motor name="PG_left_leg_roll" joint="PG_left_leg_roll" ctrllimited="true" ctrlrange="-10 10" gear="100" />
     <motor name="LL_hip_joint" joint="LL_hip_joint" ctrllimited="true" ctrlrange="-10 10" gear="1" />
-    <motor name="LL_knee_actuator_joint" joint="LL_knee_actuator_joint" ctrllimited="true" ctrlrange="-100 100" gear="1" />
+    <motor name="LL_knee_actuator_joint" joint="LL_knee_actuator_joint" ctrllimited="true" ctrlrange="-100 100" gear="100" />
     <!-- Head Joints (Experimental-->
     <motor name="head_Platform_Base_Joint1" joint="head_Platform_Base_Joint1" ctrllimited="true" ctrlrange="-100 100" gear="1" />
-    <!-- Extra joints cuz Mujoco cant handle close loop mechanism
-    <motor name="LL_Revolute28" joint="LL_Revolute28" ctrllimited="true" ctrlrange="-1 1" gear="1" />
-    <motor name="LL_Revolute29" joint="LL_Revolute29" ctrllimited="true" ctrlrange="-1 1" gear="1" />
-    <motor name="LL_Revolute37" joint="LL_Revolute37" ctrllimited="true" ctrlrange="-1 1" gear="1" />
-    <motor name="LL_Revolute38" joint="LL_Revolute38" ctrllimited="true" ctrlrange="-1 1" gear="1" />
-    <motor name="LL_Revolute33" joint="LL_Revolute33" ctrllimited="true" ctrlrange="-1 1" gear="1" />
-    <motor name="LL_Revolute34" joint="LL_Revolute34" ctrllimited="true" ctrlrange="-1 1" gear="1" />
-    <motor name="LL_Revolute46" joint="LL_Revolute46" ctrllimited="true" ctrlrange="-1 1" gear="1" />
-    <motor name="LL_Revolute47" joint="LL_Revolute47" ctrllimited="true" ctrlrange="-1 1" gear="1" />
-    <motor name="LL_Revolute57" joint="LL_Revolute57" ctrllimited="true" ctrlrange="-1 1" gear="1" />
-    <motor name="LL_Revolute81" joint="LL_Revolute81" ctrllimited="true" ctrlrange="-1 1" gear="1" />
-    <motor name="LL_Revolute111" joint="LL_Revolute111" ctrllimited="true" ctrlrange="-1 1" gear="1" />
-    <motor name="LL_Revolute67" joint="LL_Revolute67" ctrllimited="true" ctrlrange="-100 100" gear="1" />
-    <motor name="LL_Revolute112" joint="LL_Revolute112" ctrllimited="true" ctrlrange="-1 1" gear="1" />
-    <motor name="LL_Revolute87" joint="LL_Revolute87" ctrllimited="true" ctrlrange="-1 1" gear="1" />
-    <motor name="LL_Revolute88" joint="LL_Revolute88" ctrllimited="true" ctrlrange="-100 100" gear="1" />
-    <motor name="LL_Revolute89" joint="LL_Revolute89" ctrllimited="true" ctrlrange="-1 1" gear="1" />
-    <motor name="LL_Revolute48" joint="LL_Revolute48" ctrllimited="true" ctrlrange="-1 1" gear="1" />
-    <motor name="LL_Revolute49" joint="LL_Revolute49" ctrllimited="true" ctrlrange="-1 1" gear="1" />
-    -->
-    <!-- 
+    <!-- Extra joints cuz Mujoco cant handle close loop mechanism    -->
+
+    <motor name="LL_Revolute28" joint="LL_Revolute28" ctrllimited="true" ctrlrange="-1 1" gear="0" />
+    <motor name="LL_Revolute29" joint="LL_Revolute29" ctrllimited="true" ctrlrange="-1 1" gear="0" />
+    <motor name="LL_Revolute37" joint="LL_Revolute37" ctrllimited="true" ctrlrange="-1 1" gear="0" />
+    <motor name="LL_Revolute38" joint="LL_Revolute38" ctrllimited="true" ctrlrange="-1 1" gear="0" />
+    <motor name="LL_Revolute33" joint="LL_Revolute33" ctrllimited="true" ctrlrange="-1 1" gear="0" />
+    <motor name="LL_Revolute34" joint="LL_Revolute34" ctrllimited="true" ctrlrange="-1 1" gear="0" />
+    <motor name="LL_Revolute46" joint="LL_Revolute46" ctrllimited="true" ctrlrange="-1 1" gear="0" />
+    <motor name="LL_Revolute47" joint="LL_Revolute47" ctrllimited="true" ctrlrange="-1 1" gear="0" />
+    <motor name="LL_Revolute57" joint="LL_Revolute57" ctrllimited="true" ctrlrange="-1 1" gear="0" />
+    <motor name="LL_Revolute81" joint="LL_Revolute81" ctrllimited="true" ctrlrange="-1 1" gear="0" />
+    <motor name="LL_Revolute111" joint="LL_Revolute111" ctrllimited="true" ctrlrange="-1 1" gear="0" />
+    <motor name="LL_Revolute67" joint="LL_Revolute67" ctrllimited="true" ctrlrange="-100 100" gear="0" />
+    <motor name="LL_Revolute112" joint="LL_Revolute112" ctrllimited="true" ctrlrange="-1 1" gear="0" />
+    <motor name="LL_Revolute87" joint="LL_Revolute87" ctrllimited="true" ctrlrange="-1 1" gear="0" />
+    <motor name="LL_Revolute88" joint="LL_Revolute88" ctrllimited="true" ctrlrange="-100 100" gear="0" />
+    <motor name="LL_Revolute89" joint="LL_Revolute89" ctrllimited="true" ctrlrange="-1 1" gear="0" />
+    <motor name="LL_Revolute48" joint="LL_Revolute48" ctrllimited="true" ctrlrange="-1 1" gear="0" />
+    <motor name="LL_Revolute49" joint="LL_Revolute49" ctrllimited="true" ctrlrange="-1 1" gear="0" />
+    
+    <!-- Head Joints (Experimental) -->
     <motor name="head_Platform_Base_Joint2" joint="head_Platform_Base_Joint2" ctrllimited="true" ctrlrange="-100 100" gear="1" />
     <motor name="head_Revolute 37" joint="head_Revolute 37" ctrllimited="true" ctrlrange="-1 1" gear="1" />
     <motor name="head_Revolute 38" joint="head_Revolute 38" ctrllimited="true" ctrlrange="-1 1" gear="1" />
     <motor name="head_LeadScrew2" joint="head_LeadScrew2" ctrllimited="true" ctrlrange="-100 100" gear="1" />
     <motor name="head_Revolute 44" joint="head_Revolute 44" ctrllimited="true" ctrlrange="-1 1" gear="1" />
     <motor name="head_Revolute 45" joint="head_Revolute 45" ctrllimited="true" ctrlrange="-1 1" gear="1" />
-    <motor name="head_Platform_Base_Joint1" joint="head_Platform_Base_Joint1" ctrllimited="true" ctrlrange="-100 100" gear="1" />
     <motor name="head_Revolute 26" joint="head_Revolute 26" ctrllimited="true" ctrlrange="-1 1" gear="1" />
     <motor name="head_Revolute 27" joint="head_Revolute 27" ctrllimited="true" ctrlrange="-1 1" gear="1" />
     <motor name="head_LeadScrew1" joint="head_LeadScrew1" ctrllimited="true" ctrlrange="-100 100" gear="1" />
@@ -2593,7 +2613,7 @@
     <motor name="head_LeadScrew5" joint="head_LeadScrew5" ctrllimited="true" ctrlrange="-100 100" gear="1" />
     <motor name="head_Revolute 74" joint="head_Revolute 74" ctrllimited="true" ctrlrange="-1 1" gear="1" />
     <motor name="head_Revolute 75" joint="head_Revolute 75" ctrllimited="true" ctrlrange="-1 1" gear="1" />
-  -->
+ 
   </actuator>
 
   <sensor>

@@ -1,0 +1,1601 @@
+<mujoco model="dropbear">
+  <compiler angle="radian" autolimits="true" meshdir="../meshes"/>
+  <option timestep="0.005" integrator="implicitfast"/>
+
+  <default>
+    <default class="dropbear">
+      <joint armature="0.01" frictionloss="0.2" damping="0.3"/>
+      <site size="0.012" rgba="1 0 0 1" group="5"/>
+      <default class="leg">   <position kp="450" dampratio="1" inheritrange="1" forcerange="-200 200"/></default>
+      <default class="ankle"> <position kp="220" dampratio="1" inheritrange="1" forcerange="-90 90"/></default>
+      <default class="arm">   <position kp="90"  dampratio="1" inheritrange="1" forcerange="-45 45"/></default>
+      <default class="waist"> <position kp="200" dampratio="1" inheritrange="1" forcerange="-120 120"/></default>
+      <default class="visual"> <geom group="2" type="mesh" contype="0" conaffinity="0" density="0" material="robot"/></default>
+      <default class="col">    <geom group="3" rgba="0.3 0.5 0.9 0.3"/></default>
+      <default class="foot">
+        <geom group="3" condim="6" friction="0.9 0.02 0.01" priority="1" solref="0.005 1" rgba="0.3 0.5 0.9 0.3"/>
+      </default>
+    </default>
+  </default>
+
+  <asset>
+    <material name="robot"  rgba="0.62 0.64 0.67 1"/>
+    <material name="metal"  rgba="0.6 0.6 0.62 1"/>
+    <mesh name="00_top_lvl_p3737_01142022_1" file="head/00_top_lvl_p3737_01142022_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="100m_1" file="pelvic_girdle/100m_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="100m__1__1" file="pelvic_girdle/100m__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="100m__2__1" file="pelvic_girdle/100m__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="100m__3__1" file="pelvic_girdle/100m__3__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="100m__4__1" file="pelvic_girdle/100m__4__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="10mm-ujoint-base_1" file="head/10mm-ujoint-base_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="10mm-ujoint-base__1__1" file="head/10mm-ujoint-base__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="10mm-ujoint-base__2__1" file="head/10mm-ujoint-base__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="10mm-ujoint-base__3__1" file="head/10mm-ujoint-base__3__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="10mm-ujoint-base__4__1" file="head/10mm-ujoint-base__4__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="10mm-ujoint-base__5__1" file="head/10mm-ujoint-base__5__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="2020_100mm__1__1" file="pelvic_girdle/2020_100mm__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="2020_100mm__2__1" file="pelvic_girdle/2020_100mm__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="2020_100mm__3__1" file="pelvic_girdle/2020_100mm__3__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="2020_100mm__4__1" file="pelvic_girdle/2020_100mm__4__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="2020_100mm__5__1" file="pelvic_girdle/2020_100mm__5__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="2020_100mm__6__1" file="pelvic_girdle/2020_100mm__6__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="2020_100mm__7__1" file="pelvic_girdle/2020_100mm__7__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="2020_100mm__8__1" file="torso/2020_100mm__8__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="2020_150mm_1" file="torso/2020_150mm_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="2020_150mm__1__1" file="torso/2020_150mm__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="2020_150mm__2__1" file="torso/2020_150mm__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="2020_150mm__3__1" file="torso/2020_150mm__3__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="2020_150mm__4__1" file="torso/2020_150mm__4__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="2020_150mm__5__1" file="torso/2020_150mm__5__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="2020_200mm_1" file="torso/2020_200mm_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="2020_200mm__1__1" file="pelvic_girdle/2020_200mm__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="2020_200mm__2__1" file="torso/2020_200mm__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="2020_200mm__3__1" file="torso/2020_200mm__3__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="2020_200mm__4__1" file="torso/2020_200mm__4__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="2020_200mm__5__1" file="torso/2020_200mm__5__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="2020_200mm__6__1" file="torso/2020_200mm__6__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="2020_200mm__7__1" file="torso/2020_200mm__7__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="2020_200mm__8__1" file="torso/2020_200mm__8__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="2020_200mm__9__1" file="torso/2020_200mm__9__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="2020_300mm_1" file="torso/2020_300mm_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="2020_350mm_1" file="torso/2020_350mm_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="20mm_antenna_1" file="head/20mm_antenna_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="20mm_antenna_2" file="head/20mm_antenna_2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="20mm_antenna_3" file="head/20mm_antenna_3.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="20mm_antenna_4" file="head/20mm_antenna_4.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="20mm_antenna_5" file="head/20mm_antenna_5.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="20mm_antenna_6" file="head/20mm_antenna_6.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="245-82972-0000-000_asm_07192018_B_1" file="head/245-82972-0000-000_asm_07192018_B_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="24ah-adapter_1" file="battery/24ah-adapter_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="5mm-ujoint-base_1" file="head/5mm-ujoint-base_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="5mm-ujoint-base__1__1" file="head/5mm-ujoint-base__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="5mm-ujoint-base__2__1" file="head/5mm-ujoint-base__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="5mm-ujoint-base__3__1" file="head/5mm-ujoint-base__3__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="5mm-ujoint-base__4__1" file="head/5mm-ujoint-base__4__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="5mm-ujoint-base__5__1" file="head/5mm-ujoint-base__5__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="5v-module_1" file="battery/5v-module_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="5v-module__1__1" file="battery/5v-module__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="6band__1__1" file="torso/6band__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="6band__2__1" file="torso/6band__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="6band__3__1" file="pelvic_girdle/6band__3__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="6band__4__1" file="pelvic_girdle/6band__4__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="8mm-ujoint-base_1" file="head/8mm-ujoint-base_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="8mm-ujoint-base__10__1" file="head/8mm-ujoint-base__10__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="8mm-ujoint-base__11__1" file="head/8mm-ujoint-base__11__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="8mm-ujoint-base__1__1" file="head/8mm-ujoint-base__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="8mm-ujoint-base__2__1" file="head/8mm-ujoint-base__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="8mm-ujoint-base__3__1" file="head/8mm-ujoint-base__3__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="8mm-ujoint-base__4__1" file="head/8mm-ujoint-base__4__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="8mm-ujoint-base__5__1" file="head/8mm-ujoint-base__5__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="8mm-ujoint-base__6__1" file="head/8mm-ujoint-base__6__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="8mm-ujoint-base__7__1" file="head/8mm-ujoint-base__7__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="8mm-ujoint-base__8__1" file="head/8mm-ujoint-base__8__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="8mm-ujoint-base__9__1" file="head/8mm-ujoint-base__9__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="DRV8825_3D_Printer_Driver_Expansion_1" file="head/DRV8825_3D_Printer_Driver_Expansion_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="DRV8825_3D_Printer_Driver_Expansion__1__1" file="head/DRV8825_3D_Printer_Driver_Expansion__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="DRV8825_3D_Printer_Driver_Expansion__2__1" file="head/DRV8825_3D_Printer_Driver_Expansion__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="DRV8825_3D_Printer_Driver_Expansion__3__1" file="head/DRV8825_3D_Printer_Driver_Expansion__3__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="DRV8825_3D_Printer_Driver_Expansion__4__1" file="head/DRV8825_3D_Printer_Driver_Expansion__4__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="DRV8825_3D_Printer_Driver_Expansion__5__1" file="head/DRV8825_3D_Printer_Driver_Expansion__5__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="GPIO_Rail_AGX_1" file="head/GPIO_Rail_AGX_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Intel_RealSense_D455_CAD_external_1" file="head/Intel_RealSense_D455_CAD_external_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_2020_100mm__10__1" file="left_arm/2020_100mm__10__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_2020_100mm__11__1" file="left_arm/2020_100mm__11__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_2020_100mm__8___1__1" file="left_arm/2020_100mm__8___1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_2020_100mm__9__1" file="left_arm/2020_100mm__9__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_6mm-bearing_1" file="left_arm/6mm-bearing_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_6mm-bearing__1__1" file="left_arm/6mm-bearing__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_6mm-bearing__2__1" file="left_arm/6mm-bearing__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_6mm-bearing__3__1" file="left_arm/6mm-bearing__3__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_6mm-bearing__4__1" file="left_arm/6mm-bearing__4__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_6mm-bearing__5__1" file="left_arm/6mm-bearing__5__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_6mm-bearing__6__1" file="left_arm/6mm-bearing__6__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_6mm-bearing__7__1" file="left_arm/6mm-bearing__7__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_6mm-bearing__8__1" file="left_arm/6mm-bearing__8__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_6mm-bearing__9__1" file="left_arm/6mm-bearing__9__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_MG995_1" file="left_arm/MG995_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_MG995__1__1" file="left_arm/MG995__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_MG995__2__1" file="left_arm/MG995__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_MG995__3__1" file="left_arm/MG995__3__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_MG995__4__1" file="left_arm/MG995__4__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_MG995__5__1" file="left_arm/MG995__5__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_MG995__6__1" file="left_arm/MG995__6__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_MG995__7__1" file="left_arm/MG995__7__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_RMD-X8-Pro_MIR8_MIR1__1__1" file="left_arm/RMD-X8-Pro_MIR8_MIR1__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_RMD-X8-Pro_MIR8_MIR1__2__1" file="left_arm/RMD-X8-Pro_MIR8_MIR1__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_RMD-X8-Pro_MIR8_MIR1__3__1" file="left_arm/RMD-X8-Pro_MIR8_MIR1__3__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_RMD-X8-Pro_MIR8_MIR1__4__1" file="left_arm/RMD-X8-Pro_MIR8_MIR1__4__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_arm-cuff-bicep-bracket_1" file="left_arm/arm-cuff-bicep-bracket_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_bicep-motor-mate_1" file="left_arm/bicep-motor-mate_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_bicep-rear-motor-adapter_1" file="left_arm/bicep-rear-motor-adapter_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_bicep-rotational-cuff-second-motor-bracket_1" file="left_arm/bicep-rotational-cuff-second-motor-bracket_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_bicep-shoulder-bracket-exal_1" file="left_arm/bicep-shoulder-bracket-exal_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_bicep-shoulder-bracket-exal__1__1" file="left_arm/bicep-shoulder-bracket-exal__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_bicep-shoulder-bracket-exal__2__1" file="left_arm/bicep-shoulder-bracket-exal__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_bicep-shoulder-bracket-exal__3__1" file="left_arm/bicep-shoulder-bracket-exal__3__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_bicep_1" file="left_arm/bicep_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_elbow-bridge-rear_1" file="left_arm/elbow-bridge-rear_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_elbow-bridge-rear__1__1" file="left_arm/elbow-bridge-rear__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_elbow-hangar1_1" file="left_arm/elbow-hangar1_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_elbow-hangar_1" file="left_arm/elbow-hangar_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_elbow-rear-hanger_1" file="left_arm/elbow-rear-hanger_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_elbow-rear-hanger__1__1" file="left_arm/elbow-rear-hanger__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_fan-mount_1" file="left_arm/fan-mount_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_fore-arm-bicep-motor-attatch_1" file="left_arm/fore-arm-bicep-motor-attatch_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_forearm-elbow-motor-bracket-inner2_1" file="left_arm/forearm-elbow-motor-bracket-inner2_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_forearm-elbow-motor-bracket-inner_1" file="left_arm/forearm-elbow-motor-bracket-inner_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_front-bearing-adapter-shoulder_1" file="left_arm/front-bearing-adapter-shoulder_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_multiplex-stack-flat_1" file="left_arm/multiplex-stack-flat_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_power-mount-arm_1" file="left_arm/power-mount-arm_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_second-forearm-motor-strap_1" file="left_arm/second-forearm-motor-strap_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_shoulder-cap_1" file="left_arm/shoulder-cap_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_shoulder-ex-al-interface_1" file="left_arm/shoulder-ex-al-interface_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_shoulder-ex-al-interface__1__1" file="left_arm/shoulder-ex-al-interface__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_shoulder-ex-al-interface__2__1" file="left_arm/shoulder-ex-al-interface__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_shoulder-front-bearing-adapter_1" file="left_arm/shoulder-front-bearing-adapter_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_shoulder-front_1" file="left_arm/shoulder-front_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_shoulder-motor-bicep-rotor-bracket_1" file="left_arm/shoulder-motor-bicep-rotor-bracket_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_shoulder-roll-al-mot_MIR1_1" file="left_arm/shoulder-roll-al-mot_MIR1_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_shoulder-roll-al-mot_MIR1__1__1" file="left_arm/shoulder-roll-al-mot_MIR1__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_shoulder-roll-al-mot_MIR1__2__1" file="left_arm/shoulder-roll-al-mot_MIR1__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_shoulder-roll-al-mot_MIR1__3__1" file="left_arm/shoulder-roll-al-mot_MIR1__3__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_skateboard-bearing__7__1" file="left_arm/skateboard-bearing__7__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_straight-tendon_1" file="left_arm/straight-tendon_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_top-bracket-servo-strap_1" file="left_arm/top-bracket-servo-strap_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_top-bracket-servo-strap__1__1" file="left_arm/top-bracket-servo-strap__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_yaw-cap_1" file="left_arm/yaw-cap_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_yaw-waist-adapter-motor-exal_MIR1_1" file="left_arm/yaw-waist-adapter-motor-exal_MIR1_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LH_yaw-waist-adapter-motor-exal_MIR1__5__1" file="left_arm/yaw-waist-adapter-motor-exal_MIR1__5__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_2020_100mm__12__1" file="left_leg/2020_100mm__12__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_2020_150mm__1___1__1" file="left_leg/2020_150mm__1___1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_2020_150mm__6__1" file="left_leg/2020_150mm__6__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_2020_150mm__6__2" file="left_leg/2020_150mm__6__2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_2020_300mm__1__1" file="left_leg/2020_300mm__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_2020_300mm__2__1" file="left_leg/2020_300mm__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_2020_400mm_1" file="left_leg/2020_400mm_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_210mm-tie-rod_v1_1" file="left_leg/210mm-tie-rod_v1_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_290mm-tie-rod_v1_1" file="left_leg/290mm-tie-rod_v1_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_400mmexal_MIR2_MIR3_1" file="left_leg/400mmexal_MIR2_MIR3_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_6band__5__1" file="left_leg/6band__5__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_NO-NC_Bump_Switch_1" file="left_leg/NO-NC_Bump_Switch_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_NO-NC_Bump_Switch__1__1" file="left_leg/NO-NC_Bump_Switch__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_RMD-X10-S2_MIR4Rotor_1" file="left_leg/RMD-X10-S2_MIR4Rotor_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_RMD-X10-S2_MIR4Stator_1" file="left_leg/RMD-X10-S2_MIR4Stator_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_RMD-X10-S2_MIR4__3_Rotor_1" file="left_leg/RMD-X10-S2_MIR4__3_Rotor_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_RMD-X10-S2_MIR4__3_Stator_1" file="left_leg/RMD-X10-S2_MIR4__3_Stator_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_RMD-X8-Pro_MIR8_MIR1_1" file="left_leg/RMD-X8-Pro_MIR8_MIR1_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_RMD-X8-Pro_MIR8_MIR1_2" file="left_leg/RMD-X8-Pro_MIR8_MIR1_2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_ankle-motor-driver-bracket_left_1" file="left_leg/ankle-motor-driver-bracket_left_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_ankle-motor-driver-bracketleft_1" file="left_leg/ankle-motor-driver-bracketleft_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_ankle-side-bracket_1" file="left_leg/ankle-side-bracket_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_ankle-side-bracket_2" file="left_leg/ankle-side-bracket_2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_ankle-thick_1" file="left_leg/ankle-thick_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_basis_left_1" file="left_leg/basis_left_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_bearing-sensor-adapter-arm_1" file="left_leg/bearing-sensor-adapter-arm_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_bearing-sensor-adapter-arm_2" file="left_leg/bearing-sensor-adapter-arm_2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_bearing-sensor-adapter_1" file="left_leg/bearing-sensor-adapter_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_bearing-sensor-adapter_2" file="left_leg/bearing-sensor-adapter_2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_bearingstrap-inner-thigh_1" file="left_leg/bearingstrap-inner-thigh_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_bearingstrap_1" file="left_leg/bearingstrap_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_bearingstrap__1__1" file="left_leg/bearingstrap__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_calf-cover_1" file="left_leg/calf-cover_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_calf-cover_2" file="left_leg/calf-cover_2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_calf-lower-bracket_1" file="left_leg/calf-lower-bracket_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_calf-lower-bracket_left_1" file="left_leg/calf-lower-bracket_left_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_calf-motor-driver-ext_1" file="left_leg/calf-motor-driver-ext_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_calf-motor-driver-ext_2" file="left_leg/calf-motor-driver-ext_2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_calf-skin_1" file="left_leg/calf-skin_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_calf-skin_flip_1" file="left_leg/calf-skin_flip_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_conjstraint-knee-test-oute_1" file="left_leg/conjstraint-knee-test-oute_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_conjstraint-knee-test-oute_MIR_1" file="left_leg/conjstraint-knee-test-oute_MIR_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_double-bracket-10deg_MIR_MIR_MIR_1" file="left_leg/double-bracket-10deg_MIR_MIR_MIR_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_double-bracket_1" file="left_leg/double-bracket_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_flank-front-flipped_1" file="left_leg/flank-front-flipped_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_flank-front_1" file="left_leg/flank-front_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_flank-front__1__1" file="left_leg/flank-front__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_flank_1" file="left_leg/flank_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_flank__1__1" file="left_leg/flank__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_foot-imu-strap_1" file="left_leg/foot-imu-strap_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_foot-top_1" file="left_leg/foot-top_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_heel-bracket_left_1" file="left_leg/heel-bracket_left_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_heel-bracketleft_1" file="left_leg/heel-bracketleft_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_heel-connector_1" file="left_leg/heel-connector_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_heel-roller_1" file="left_leg/heel-roller_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_heel-top_MIRleft_1" file="left_leg/heel-top_MIRleft_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_heel-topleft_1" file="left_leg/heel-topleft_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_hip-ex-al-base_MIR_1" file="left_leg/hip-ex-al-base_MIR_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_hip-motor-bracket-v5-right_MIR_1" file="left_leg/hip-motor-bracket-v5-right_MIR_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_hip-motor-bracket-v5-right_MIR__1__1" file="left_leg/hip-motor-bracket-v5-right_MIR__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_innner-thigh-magnet-encoder__1__1" file="left_leg/innner-thigh-magnet-encoder__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_knee-bend-motor-bracket-hip_1" file="left_leg/knee-bend-motor-bracket-hip_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_knee-bend-motor-bracket-hip__1__1" file="left_leg/knee-bend-motor-bracket-hip__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_knee-lock-2-b_1" file="left_leg/knee-lock-2-b_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_knee-lock-2_1" file="left_leg/knee-lock-2_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_knee-strap-second-test_1" file="left_leg/knee-strap-second-test_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_knee-strap-second-test__1__1" file="left_leg/knee-strap-second-test__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_leg-pitch-elastic_1" file="left_leg/leg-pitch-elastic_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_leg-pitch-elastic__1__1" file="left_leg/leg-pitch-elastic__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_leg-pitch-elastic__2__1" file="left_leg/leg-pitch-elastic__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_leg-pitch-elastic__3__1" file="left_leg/leg-pitch-elastic__3__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_leg-thigh-knee-support-bottom_1" file="left_leg/leg-thigh-knee-support-bottom_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_limit-bracket-knee_1" file="left_leg/limit-bracket-knee_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_magmount__1__1" file="left_leg/magmount__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_motor-calf-exal-mount_1" file="left_leg/motor-calf-exal-mount_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_motor-calf-exal-mount_2" file="left_leg/motor-calf-exal-mount_2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_motor-calf-exal-mount_3" file="left_leg/motor-calf-exal-mount_3.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_motor-calf-exal-mount_4" file="left_leg/motor-calf-exal-mount_4.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_motorcap-KNEE_MIR_1" file="left_leg/motorcap-KNEE_MIR_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_mpu1_1" file="left_leg/mpu1_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_multiplex-stack_1" file="left_leg/multiplex-stack_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_new-heel-opposing_1" file="left_leg/new-heel-opposing_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_new-heel_1" file="left_leg/new-heel_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_skateboard-bearing_1" file="left_leg/skateboard-bearing_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_skateboard-bearing__10__1" file="left_leg/skateboard-bearing__10__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_skateboard-bearing__11__1" file="left_leg/skateboard-bearing__11__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_skateboard-bearing__12__1" file="left_leg/skateboard-bearing__12__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_skateboard-bearing__13__1" file="left_leg/skateboard-bearing__13__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_skateboard-bearing__14__1" file="left_leg/skateboard-bearing__14__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_skateboard-bearing__15__1" file="left_leg/skateboard-bearing__15__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_skateboard-bearing__16__1" file="left_leg/skateboard-bearing__16__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_skateboard-bearing__17__1" file="left_leg/skateboard-bearing__17__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_skateboard-bearing__18__1" file="left_leg/skateboard-bearing__18__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_skateboard-bearing__19__1" file="left_leg/skateboard-bearing__19__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_skateboard-bearing__20__1" file="left_leg/skateboard-bearing__20__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_skateboard-bearing__8__1" file="left_leg/skateboard-bearing__8__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_skateboard-bearing__9__1" file="left_leg/skateboard-bearing__9__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_skateboard-bearing_left_1" file="left_leg/skateboard-bearing_left_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_skateboard-bearing_left_2" file="left_leg/skateboard-bearing_left_2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_thigh-bracket_1" file="left_leg/thigh-bracket_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_thigh-nub_1" file="left_leg/thigh-nub_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_thigh-outer-encoder-mount__1__1" file="left_leg/thigh-outer-encoder-mount__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_tie-rod-ankle-brackket_left1_1" file="left_leg/tie-rod-ankle-brackket_left1_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_tie-rod-ankle-brackket_left_1" file="left_leg/tie-rod-ankle-brackket_left_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_toes-rotor_1" file="left_leg/toes-rotor_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_toes_1" file="left_leg/toes_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="LL_wire-clip_1" file="left_leg/wire-clip_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Power_Converter_1" file="battery/Power_Converter_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Power_Converter__1__1" file="torso/Power_Converter__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Power_Converter__2__1" file="battery/Power_Converter__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_2020_100mm__10__1" file="right_arm/2020_100mm__10__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_2020_100mm__11__1" file="right_arm/2020_100mm__11__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_2020_100mm__8___1__1" file="right_arm/2020_100mm__8___1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_2020_100mm__9__1" file="right_arm/2020_100mm__9__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_6mm-bearing_1" file="right_arm/6mm-bearing_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_6mm-bearing__1__1" file="right_arm/6mm-bearing__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_6mm-bearing__2__1" file="right_arm/6mm-bearing__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_6mm-bearing__3__1" file="right_arm/6mm-bearing__3__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_6mm-bearing__4__1" file="right_arm/6mm-bearing__4__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_6mm-bearing__5__1" file="right_arm/6mm-bearing__5__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_6mm-bearing__6__1" file="right_arm/6mm-bearing__6__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_6mm-bearing__7__1" file="right_arm/6mm-bearing__7__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_6mm-bearing__8__1" file="right_arm/6mm-bearing__8__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_6mm-bearing__9__1" file="right_arm/6mm-bearing__9__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_MG995_1" file="right_arm/MG995_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_MG995__1__1" file="right_arm/MG995__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_MG995__2__1" file="right_arm/MG995__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_MG995__3__1" file="right_arm/MG995__3__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_MG995__4__1" file="right_arm/MG995__4__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_MG995__5__1" file="right_arm/MG995__5__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_MG995__6__1" file="right_arm/MG995__6__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_MG995__7__1" file="right_arm/MG995__7__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_RMD-X8-Pro_MIR8_MIR1__1__1" file="right_arm/RMD-X8-Pro_MIR8_MIR1__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_RMD-X8-Pro_MIR8_MIR1__2__1" file="right_arm/RMD-X8-Pro_MIR8_MIR1__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_RMD-X8-Pro_MIR8_MIR1__3__1" file="right_arm/RMD-X8-Pro_MIR8_MIR1__3__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_RMD-X8-Pro_MIR8_MIR1__4__1" file="right_arm/RMD-X8-Pro_MIR8_MIR1__4__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_arm-cuff-bicep-bracket_1" file="right_arm/arm-cuff-bicep-bracket_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_bicep-motor-mate_1" file="right_arm/bicep-motor-mate_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_bicep-rear-motor-adapter_1" file="right_arm/bicep-rear-motor-adapter_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_bicep-rotational-cuff-second-motor-bracket_1" file="right_arm/bicep-rotational-cuff-second-motor-bracket_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_bicep-shoulder-bracket-exal_1" file="right_arm/bicep-shoulder-bracket-exal_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_bicep-shoulder-bracket-exal__1__1" file="right_arm/bicep-shoulder-bracket-exal__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_bicep-shoulder-bracket-exal__2__1" file="right_arm/bicep-shoulder-bracket-exal__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_bicep-shoulder-bracket-exal__3__1" file="right_arm/bicep-shoulder-bracket-exal__3__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_bicep_1" file="right_arm/bicep_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_elbow-bridge-rear_1" file="right_arm/elbow-bridge-rear_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_elbow-bridge-rear__1__1" file="right_arm/elbow-bridge-rear__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_elbow-hangar1_1" file="right_arm/elbow-hangar1_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_elbow-hangar_1" file="right_arm/elbow-hangar_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_elbow-rear-hanger_1" file="right_arm/elbow-rear-hanger_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_elbow-rear-hanger__1__1" file="right_arm/elbow-rear-hanger__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_fan-mount_1" file="right_arm/fan-mount_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_fore-arm-bicep-motor-attatch_1" file="right_arm/fore-arm-bicep-motor-attatch_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_forearm-elbow-motor-bracket-inner2_1" file="right_arm/forearm-elbow-motor-bracket-inner2_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_forearm-elbow-motor-bracket-inner_1" file="right_arm/forearm-elbow-motor-bracket-inner_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_front-bearing-adapter-shoulder_1" file="right_arm/front-bearing-adapter-shoulder_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_multiplex-stack-flat_1" file="right_arm/multiplex-stack-flat_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_power-mount-arm_1" file="right_arm/power-mount-arm_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_second-forearm-motor-strap_1" file="right_arm/second-forearm-motor-strap_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_shoulder-cap_1" file="right_arm/shoulder-cap_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_shoulder-ex-al-interface_1" file="right_arm/shoulder-ex-al-interface_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_shoulder-ex-al-interface__1__1" file="right_arm/shoulder-ex-al-interface__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_shoulder-ex-al-interface__2__1" file="right_arm/shoulder-ex-al-interface__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_shoulder-front-bearing-adapter_1" file="right_arm/shoulder-front-bearing-adapter_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_shoulder-front_1" file="right_arm/shoulder-front_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_shoulder-motor-bicep-rotor-bracket_1" file="right_arm/shoulder-motor-bicep-rotor-bracket_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_shoulder-roll-al-mot_MIR1_1" file="right_arm/shoulder-roll-al-mot_MIR1_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_shoulder-roll-al-mot_MIR1__1__1" file="right_arm/shoulder-roll-al-mot_MIR1__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_shoulder-roll-al-mot_MIR1__2__1" file="right_arm/shoulder-roll-al-mot_MIR1__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_shoulder-roll-al-mot_MIR1__3__1" file="right_arm/shoulder-roll-al-mot_MIR1__3__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_skateboard-bearing__7__1" file="right_arm/skateboard-bearing__7__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_straight-tendon_1" file="right_arm/straight-tendon_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_top-bracket-servo-strap_1" file="right_arm/top-bracket-servo-strap_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_top-bracket-servo-strap__1__1" file="right_arm/top-bracket-servo-strap__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_yaw-cap_1" file="right_arm/yaw-cap_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_yaw-waist-adapter-motor-exal_MIR1_1" file="right_arm/yaw-waist-adapter-motor-exal_MIR1_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RH_yaw-waist-adapter-motor-exal_MIR1__5__1" file="right_arm/yaw-waist-adapter-motor-exal_MIR1__5__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_2020_100mm__12__1" file="right_leg/2020_100mm__12__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_2020_150mm__1___1__1" file="right_leg/2020_150mm__1___1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_2020_150mm__6__1" file="right_leg/2020_150mm__6__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_2020_150mm__6__2" file="right_leg/2020_150mm__6__2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_2020_300mm__1__1" file="right_leg/2020_300mm__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_2020_300mm__2__1" file="right_leg/2020_300mm__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_2020_400mm_1" file="right_leg/2020_400mm_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_210mm-tie-rod_v1_1" file="right_leg/210mm-tie-rod_v1_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_290mm-tie-rod_v1_1" file="right_leg/290mm-tie-rod_v1_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_400mmexal_MIR2_MIR3_1" file="right_leg/400mmexal_MIR2_MIR3_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_6band__5__1" file="right_leg/6band__5__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_NO-NC_Bump_Switch_1" file="right_leg/NO-NC_Bump_Switch_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_NO-NC_Bump_Switch__1__1" file="right_leg/NO-NC_Bump_Switch__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_RMD-X10-S2_MIR4Rotor_1" file="right_leg/RMD-X10-S2_MIR4Rotor_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_RMD-X10-S2_MIR4Stator_1" file="right_leg/RMD-X10-S2_MIR4Stator_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_RMD-X10-S2_MIR4__3_Rotor_1" file="right_leg/RMD-X10-S2_MIR4__3_Rotor_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_RMD-X10-S2_MIR4__3_Stator_1" file="right_leg/RMD-X10-S2_MIR4__3_Stator_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_RMD-X8-Pro_MIR8_MIR1_1" file="right_leg/RMD-X8-Pro_MIR8_MIR1_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_RMD-X8-Pro_MIR8_MIR1_2" file="right_leg/RMD-X8-Pro_MIR8_MIR1_2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_ankle-motor-driver-bracket_left_1" file="right_leg/ankle-motor-driver-bracket_left_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_ankle-motor-driver-bracketleft_1" file="right_leg/ankle-motor-driver-bracketleft_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_ankle-side-bracket_1" file="right_leg/ankle-side-bracket_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_ankle-side-bracket_2" file="right_leg/ankle-side-bracket_2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_ankle-thick_1" file="right_leg/ankle-thick_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_basis_left_1" file="right_leg/basis_left_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_bearing-sensor-adapter-arm_1" file="right_leg/bearing-sensor-adapter-arm_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_bearing-sensor-adapter-arm_2" file="right_leg/bearing-sensor-adapter-arm_2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_bearing-sensor-adapter_1" file="right_leg/bearing-sensor-adapter_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_bearing-sensor-adapter_2" file="right_leg/bearing-sensor-adapter_2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_bearingstrap-inner-thigh_1" file="right_leg/bearingstrap-inner-thigh_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_bearingstrap_1" file="right_leg/bearingstrap_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_bearingstrap__1__1" file="right_leg/bearingstrap__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_calf-cover_1" file="right_leg/calf-cover_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_calf-cover_2" file="right_leg/calf-cover_2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_calf-lower-bracket_1" file="right_leg/calf-lower-bracket_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_calf-lower-bracket_left_1" file="right_leg/calf-lower-bracket_left_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_calf-motor-driver-ext_1" file="right_leg/calf-motor-driver-ext_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_calf-motor-driver-ext_2" file="right_leg/calf-motor-driver-ext_2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_calf-skin_1" file="right_leg/calf-skin_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_calf-skin_flip_1" file="right_leg/calf-skin_flip_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_conjstraint-knee-test-oute_1" file="right_leg/conjstraint-knee-test-oute_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_conjstraint-knee-test-oute_MIR_1" file="right_leg/conjstraint-knee-test-oute_MIR_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_double-bracket-10deg_MIR_MIR_MIR_1" file="right_leg/double-bracket-10deg_MIR_MIR_MIR_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_double-bracket_1" file="right_leg/double-bracket_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_flank-front-flipped_1" file="right_leg/flank-front-flipped_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_flank-front_1" file="right_leg/flank-front_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_flank-front__1__1" file="right_leg/flank-front__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_flank_1" file="right_leg/flank_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_flank__1__1" file="right_leg/flank__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_foot-imu-strap_1" file="right_leg/foot-imu-strap_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_foot-top_1" file="right_leg/foot-top_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_heel-bracket_left_1" file="right_leg/heel-bracket_left_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_heel-bracketleft_1" file="right_leg/heel-bracketleft_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_heel-connector_1" file="right_leg/heel-connector_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_heel-roller_1" file="right_leg/heel-roller_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_heel-top_MIRleft_1" file="right_leg/heel-top_MIRleft_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_heel-topleft_1" file="right_leg/heel-topleft_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_hip-ex-al-base_MIR_1" file="right_leg/hip-ex-al-base_MIR_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_hip-motor-bracket-v5-right_MIR_1" file="right_leg/hip-motor-bracket-v5-right_MIR_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_hip-motor-bracket-v5-right_MIR__1__1" file="right_leg/hip-motor-bracket-v5-right_MIR__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_innner-thigh-magnet-encoder__1__1" file="right_leg/innner-thigh-magnet-encoder__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_knee-bend-motor-bracket-hip_1" file="right_leg/knee-bend-motor-bracket-hip_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_knee-bend-motor-bracket-hip__1__1" file="right_leg/knee-bend-motor-bracket-hip__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_knee-lock-2-b_1" file="right_leg/knee-lock-2-b_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_knee-lock-2_1" file="right_leg/knee-lock-2_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_knee-strap-second-test_1" file="right_leg/knee-strap-second-test_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_knee-strap-second-test__1__1" file="right_leg/knee-strap-second-test__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_leg-pitch-elastic_1" file="right_leg/leg-pitch-elastic_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_leg-pitch-elastic__1__1" file="right_leg/leg-pitch-elastic__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_leg-pitch-elastic__2__1" file="right_leg/leg-pitch-elastic__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_leg-pitch-elastic__3__1" file="right_leg/leg-pitch-elastic__3__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_leg-thigh-knee-support-bottom_1" file="right_leg/leg-thigh-knee-support-bottom_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_limit-bracket-knee_1" file="right_leg/limit-bracket-knee_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_magmount__1__1" file="right_leg/magmount__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_motor-calf-exal-mount_1" file="right_leg/motor-calf-exal-mount_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_motor-calf-exal-mount_2" file="right_leg/motor-calf-exal-mount_2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_motor-calf-exal-mount_3" file="right_leg/motor-calf-exal-mount_3.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_motor-calf-exal-mount_4" file="right_leg/motor-calf-exal-mount_4.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_motorcap-KNEE_MIR_1" file="right_leg/motorcap-KNEE_MIR_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_mpu1_1" file="right_leg/mpu1_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_multiplex-stack_1" file="right_leg/multiplex-stack_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_new-heel-opposing_1" file="right_leg/new-heel-opposing_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_new-heel_1" file="right_leg/new-heel_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_skateboard-bearing_1" file="right_leg/skateboard-bearing_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_skateboard-bearing__10__1" file="right_leg/skateboard-bearing__10__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_skateboard-bearing__11__1" file="right_leg/skateboard-bearing__11__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_skateboard-bearing__12__1" file="right_leg/skateboard-bearing__12__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_skateboard-bearing__13__1" file="right_leg/skateboard-bearing__13__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_skateboard-bearing__14__1" file="right_leg/skateboard-bearing__14__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_skateboard-bearing__15__1" file="right_leg/skateboard-bearing__15__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_skateboard-bearing__16__1" file="right_leg/skateboard-bearing__16__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_skateboard-bearing__17__1" file="right_leg/skateboard-bearing__17__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_skateboard-bearing__18__1" file="right_leg/skateboard-bearing__18__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_skateboard-bearing__19__1" file="right_leg/skateboard-bearing__19__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_skateboard-bearing__20__1" file="right_leg/skateboard-bearing__20__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_skateboard-bearing__8__1" file="right_leg/skateboard-bearing__8__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_skateboard-bearing__9__1" file="right_leg/skateboard-bearing__9__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_skateboard-bearing_left_1" file="right_leg/skateboard-bearing_left_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_skateboard-bearing_left_2" file="right_leg/skateboard-bearing_left_2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_thigh-bracket_1" file="right_leg/thigh-bracket_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_thigh-nub_1" file="right_leg/thigh-nub_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_thigh-outer-encoder-mount__1__1" file="right_leg/thigh-outer-encoder-mount__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_tie-rod-ankle-brackket_left1_1" file="right_leg/tie-rod-ankle-brackket_left1_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_tie-rod-ankle-brackket_left_1" file="right_leg/tie-rod-ankle-brackket_left_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_toes-rotor_1" file="right_leg/toes-rotor_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_toes_1" file="right_leg/toes_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RL_wire-clip_1" file="right_leg/wire-clip_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RMD-X10-S2_MIR4__1_Rotor_1" file="pelvic_girdle/RMD-X10-S2_MIR4__1_Rotor_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RMD-X10-S2_MIR4__1_Stator_1" file="pelvic_girdle/RMD-X10-S2_MIR4__1_Stator_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RMD-X10-S2_MIR4__2_Rotor_1" file="pelvic_girdle/RMD-X10-S2_MIR4__2_Rotor_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RMD-X10-S2_MIR4__2_Stator_1" file="pelvic_girdle/RMD-X10-S2_MIR4__2_Stator_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RMD-X10-V3Rotor_1" file="pelvic_girdle/RMD-X10-V3Rotor_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RMD-X10-V3Stator_1" file="pelvic_girdle/RMD-X10-V3Stator_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RMD-X10-V3__1_Rotor_1" file="pelvic_girdle/RMD-X10-V3__1_Rotor_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RMD-X10-V3__1_Stator_1" file="pelvic_girdle/RMD-X10-V3__1_Stator_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RMD-X10Rotot_1" file="torso/RMD-X10Rotot_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RMD-X10Stator_1" file="torso/RMD-X10Stator_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RMD-X10__1_Rotor_1" file="torso/RMD-X10__1_Rotor_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="RMD-X10__1_Stator_1" file="torso/RMD-X10__1_Stator_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="back-bottom-strap-spine_1" file="torso/back-bottom-strap-spine_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="back-bottom-strap-spine__1__1" file="torso/back-bottom-strap-spine__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="back-middle-strap_1" file="torso/back-middle-strap_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="back-middle-strap__1__1" file="torso/back-middle-strap__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="back-top_1" file="torso/back-top_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="back-top__1__1" file="torso/back-top__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="base-cover_1" file="head/base-cover_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="base-stepper-mount_1" file="head/base-stepper-mount_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="base-stepper-mount__1__1" file="head/base-stepper-mount__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="base-stepper-mount__2__1" file="head/base-stepper-mount__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="base_link" file="base_link.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="battery-board-adapter_1" file="battery/battery-board-adapter_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="battery-frame-bottom_1" file="battery/battery-frame-bottom_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="battery-frame-top_1" file="battery/battery-frame-top_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="battery-monitor-holder_1" file="torso/battery-monitor-holder_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="battery__1___1__1" file="battery/battery__1___1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bearing-rocker-rear_1" file="pelvic_girdle/bearing-rocker-rear_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bearing-rocker-rear__1__1" file="pelvic_girdle/bearing-rocker-rear__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bearing-torso-rocker-mount-rear_1" file="pelvic_girdle/bearing-torso-rocker-mount-rear_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bearing-torso-rocker-mount-rear_MIR_1" file="pelvic_girdle/bearing-torso-rocker-mount-rear_MIR_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="butt-adapter-large-motor_1" file="pelvic_girdle/butt-adapter-large-motor_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="butt-adapter-large-motor__1__1" file="pelvic_girdle/butt-adapter-large-motor__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="butt-center-rear-bracket_1" file="pelvic_girdle/butt-center-rear-bracket_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="butt-mag_1" file="pelvic_girdle/butt-mag_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="butt-mag__1__1" file="pelvic_girdle/butt-mag__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="button-holder_1" file="torso/button-holder_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cap_1" file="head/cap_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="center-band-brick__5__1" file="pelvic_girdle/center-band-brick__5__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="center-band-brick__6__1" file="pelvic_girdle/center-band-brick__6__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="center-bracket-waist-hips_1" file="pelvic_girdle/center-bracket-waist-hips_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="center-bracket2_1" file="head/center-bracket2_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="center-bracket2__1__1" file="head/center-bracket2__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="center-bracket2__2__1" file="head/center-bracket2__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="center-bracket_1" file="head/center-bracket_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="center-waist-aluminum-strap_1" file="pelvic_girdle/center-waist-aluminum-strap_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="dumBattery_1" file="torso/dumBattery_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="dumWaist_1" file="torso/dumWaist_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="encoder-butt_1" file="pelvic_girdle/encoder-butt_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="encoder-butt__1__1" file="pelvic_girdle/encoder-butt__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="encoder-magnet-leg_1" file="pelvic_girdle/encoder-magnet-leg_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="encoder-magnet-leg__1__1" file="pelvic_girdle/encoder-magnet-leg__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="esp1_1" file="battery/esp1_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="esp32_30pin_1" file="head/esp32_30pin_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="front-bearing-strap_1" file="pelvic_girdle/front-bearing-strap_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="front-bearing-strap__1__1" file="pelvic_girdle/front-bearing-strap__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="front-bearing-strap__2__1" file="pelvic_girdle/front-bearing-strap__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="front-left-shoulder_1" file="torso/front-left-shoulder_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="front-motor-roll-nut_1" file="pelvic_girdle/front-motor-roll-nut_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="front-motor-roll-nut__1__1" file="pelvic_girdle/front-motor-roll-nut__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="front-plate_1" file="head/front-plate_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="front-right-shoulder_1" file="torso/front-right-shoulder_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="groin-square_1" file="pelvic_girdle/groin-square_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="groin-square__1__1" file="pelvic_girdle/groin-square__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="handle__1__1" file="torso/handle__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hard-limit_1" file="pelvic_girdle/hard-limit_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hard-limit_MIR_1" file="pelvic_girdle/hard-limit_MIR_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="head-power-supply-bracket_1" file="torso/head-power-supply-bracket_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hip-motor-bracket-v5-right_MIR_MIR2_1" file="pelvic_girdle/hip-motor-bracket-v5-right_MIR_MIR2_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hip-roll-al-bracket_1" file="pelvic_girdle/hip-roll-al-bracket_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hip-roll-al-bracket_MIR_1" file="pelvic_girdle/hip-roll-al-bracket_MIR_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hip-roll-al-bracket_MIR__1__1" file="pelvic_girdle/hip-roll-al-bracket_MIR__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hip-roll-al-bracket__1__1" file="pelvic_girdle/hip-roll-al-bracket__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hip-roll-al-mot_MIR2_1" file="pelvic_girdle/hip-roll-al-mot_MIR2_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hip-roll-al-mot_MIR2__1__1" file="pelvic_girdle/hip-roll-al-mot_MIR2__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hip-roll-al-mot_MIR2__2__1" file="pelvic_girdle/hip-roll-al-mot_MIR2__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hip-roll-al-mot_MIR2__3__1" file="pelvic_girdle/hip-roll-al-mot_MIR2__3__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hip-roll-front-bracket-strap-motor_1" file="pelvic_girdle/hip-roll-front-bracket-strap-motor_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hip-roll-front-bracket-strap-motor__1__1" file="pelvic_girdle/hip-roll-front-bracket-strap-motor__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hip-roll-front-bracket-strap-motor__2__1" file="pelvic_girdle/hip-roll-front-bracket-strap-motor__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hip-roll-front-bracket-strap-motor__3__1" file="pelvic_girdle/hip-roll-front-bracket-strap-motor__3__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hip-yaw-chromatic-encoder_1" file="pelvic_girdle/hip-yaw-chromatic-encoder_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hips-front-mount_1" file="pelvic_girdle/hips-front-mount_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="inner-antenna-holder_1" file="head/inner-antenna-holder_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="inner-rear-rocker-bracket_1" file="pelvic_girdle/inner-rear-rocker-bracket_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="inner-rear-rocker-bracket_MIR_1" file="pelvic_girdle/inner-rear-rocker-bracket_MIR_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="killswitch-spine-interface_1" file="torso/killswitch-spine-interface_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="killswitch_1" file="torso/killswitch_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="leadscrew_1" file="head/leadscrew_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="leadscrew__1__1" file="head/leadscrew__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="leadscrew__2__1" file="head/leadscrew__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="leadscrew__3__1" file="head/leadscrew__3__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="leadscrew__4__1" file="head/leadscrew__4__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="leadscrew__5__1" file="head/leadscrew__5__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left-battery-mount_1" file="torso/left-battery-mount_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left-front-rib-lower_1" file="torso/left-front-rib-lower_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left-lower-rib-side_1" file="torso/left-lower-rib-side_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left-middle-rib_1" file="torso/left-middle-rib_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="lumbar-strap_1" file="torso/lumbar-strap_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="lumbare_1" file="pelvic_girdle/lumbare_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m4-bolt-head_1" file="head/m4-bolt-head_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m4-bolt-head_10" file="head/m4-bolt-head_10.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m4-bolt-head_11" file="head/m4-bolt-head_11.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m4-bolt-head_12" file="head/m4-bolt-head_12.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m4-bolt-head_13" file="head/m4-bolt-head_13.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m4-bolt-head_14" file="head/m4-bolt-head_14.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m4-bolt-head_15" file="head/m4-bolt-head_15.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m4-bolt-head_16" file="head/m4-bolt-head_16.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m4-bolt-head_17" file="head/m4-bolt-head_17.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m4-bolt-head_18" file="head/m4-bolt-head_18.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m4-bolt-head_19" file="head/m4-bolt-head_19.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m4-bolt-head_2" file="head/m4-bolt-head_2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m4-bolt-head_20" file="head/m4-bolt-head_20.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m4-bolt-head_21" file="head/m4-bolt-head_21.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m4-bolt-head_22" file="head/m4-bolt-head_22.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m4-bolt-head_23" file="head/m4-bolt-head_23.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m4-bolt-head_3" file="head/m4-bolt-head_3.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m4-bolt-head_4" file="head/m4-bolt-head_4.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m4-bolt-head_5" file="head/m4-bolt-head_5.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m4-bolt-head_6" file="head/m4-bolt-head_6.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m4-bolt-head_7" file="head/m4-bolt-head_7.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m4-bolt-head_8" file="head/m4-bolt-head_8.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m4-bolt-head_9" file="head/m4-bolt-head_9.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="mcp1_1" file="battery/mcp1_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="motor-yaw-cap_1" file="pelvic_girdle/motor-yaw-cap_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="motor-yaw-cap__1__1" file="pelvic_girdle/motor-yaw-cap__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="motor-yaw-cap__2__1" file="pelvic_girdle/motor-yaw-cap__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="motor-yaw-cap__3__1" file="pelvic_girdle/motor-yaw-cap__3__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="motor-yaw-cap__4__1" file="pelvic_girdle/motor-yaw-cap__4__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="motor-yaw-cap__5__1" file="pelvic_girdle/motor-yaw-cap__5__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="mouth2_1" file="head/mouth2_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="mpu1__1__1" file="battery/mpu1__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="naval-strap_1" file="battery/naval-strap_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="naval-strap__1__1" file="torso/naval-strap__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="naval_1" file="battery/naval_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="naval__1__1" file="pelvic_girdle/naval__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="neck-back_1" file="head/neck-back_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="neck-chest-interface2_1" file="torso/neck-chest-interface2_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="neck-driver-mount_1" file="head/neck-driver-mount_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="neck-stack-secondary_1" file="head/neck-stack-secondary_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="new-neck_1" file="head/new-neck_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="newsheath_1" file="head/newsheath_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="newsheath__1__1" file="head/newsheath__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="newsheath__2__1" file="head/newsheath__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="newsheath__3__1" file="head/newsheath__3__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="newsheath__4__1" file="head/newsheath__4__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="newsheath__5__1" file="head/newsheath__5__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="power-module-large_1" file="battery/power-module-large_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="power-module-large__1__1" file="battery/power-module-large__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="power-module-large__2__1" file="battery/power-module-large__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="power-module-large__3__1" file="battery/power-module-large__3__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="power-module-large__4__1" file="battery/power-module-large__4__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="power-module-large__5__1" file="battery/power-module-large__5__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="power-module-large__6__1" file="battery/power-module-large__6__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="power-module-large__7__1" file="battery/power-module-large__7__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="power-module-large__8__1" file="battery/power-module-large__8__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="power-module-large__9__1" file="battery/power-module-large__9__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="radiosheath_1" file="head/radiosheath_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="realsense-bracket_1" file="head/realsense-bracket_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="realsense_2_1" file="head/realsense_2_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="rear-antenna-mount_1" file="head/rear-antenna-mount_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="rear-base_1" file="head/rear-base_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="rear-left-rib_1" file="torso/rear-left-rib_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="rear-left-spine-support_1" file="torso/rear-left-spine-support_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="rear-left-spine-support_MIR_1" file="torso/rear-left-spine-support_MIR_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="rear-right-rib_1" file="torso/rear-right-rib_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="rear-right-shoulder_1" file="torso/rear-right-shoulder_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="rear-right-shoulder_MIR_1" file="torso/rear-right-shoulder_MIR_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right-battery-mount_1" file="torso/right-battery-mount_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right-front-rib-lower_1" file="torso/right-front-rib-lower_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right-lower-rib-side_1" file="torso/right-lower-rib-side_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right-middle-rib_1" file="torso/right-middle-rib_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right-rear-shoulder_1" file="torso/right-rear-shoulder_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right-rear-shoulder_MIR_1" file="torso/right-rear-shoulder_MIR_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right-shoulder-motor-adapter_1" file="torso/right-shoulder-motor-adapter_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right-shoulder-motor-adapter_MIR_1" file="torso/right-shoulder-motor-adapter_MIR_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right-shoulder-top1_1" file="torso/right-shoulder-top1_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right-shoulder-top_1" file="torso/right-shoulder-top_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right-shoulder-under1_1" file="torso/right-shoulder-under1_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right-shoulder-under_1" file="torso/right-shoulder-under_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="screw-reciever_1" file="head/screw-reciever_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="screw-reciever__1__1" file="head/screw-reciever__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="screw-reciever__2__1" file="head/screw-reciever__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="screw-reciever__3__1" file="head/screw-reciever__3__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="screw-reciever__4__1" file="head/screw-reciever__4__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="screw-reciever__5__1" file="head/screw-reciever__5__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="side-band-brick-double_1" file="pelvic_girdle/side-band-brick-double_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="side-band-brick-double__1__1" file="pelvic_girdle/side-band-brick-double__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="side-band-brick-double__2__1" file="pelvic_girdle/side-band-brick-double__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="side-band-brick-double__3__1" file="pelvic_girdle/side-band-brick-double__3__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="skateboard-bearing__1__1" file="pelvic_girdle/skateboard-bearing__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="skateboard-bearing__2__1" file="pelvic_girdle/skateboard-bearing__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="skateboard-bearing__3__1" file="pelvic_girdle/skateboard-bearing__3__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="skateboard-bearing__4__1" file="pelvic_girdle/skateboard-bearing__4__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="skateboard-bearing__5__1" file="pelvic_girdle/skateboard-bearing__5__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="skateboard-bearing__6__1" file="pelvic_girdle/skateboard-bearing__6__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="stepper_1" file="head/stepper_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="stepper__1__1" file="head/stepper__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="stepper__2__1" file="head/stepper__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="stepper__3__1" file="head/stepper__3__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="stepper__4__1" file="head/stepper__4__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="stepper__5__1" file="head/stepper__5__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="temple2_1" file="head/temple2_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="top-stewart-lead-screw-u-joint-fixture_1" file="head/top-stewart-lead-screw-u-joint-fixture_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="top-stewart-lead-screw-u-joint-fixture__1__1" file="head/top-stewart-lead-screw-u-joint-fixture__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="top-stewart-lead-screw-u-joint-fixture__2__1" file="head/top-stewart-lead-screw-u-joint-fixture__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="top-stewart-lead-screw-u-joint-fixture__3__1" file="head/top-stewart-lead-screw-u-joint-fixture__3__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="top-stewart-lead-screw-u-joint-fixture__4__1" file="head/top-stewart-lead-screw-u-joint-fixture__4__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="top-stewart-lead-screw-u-joint-fixture__5__1" file="head/top-stewart-lead-screw-u-joint-fixture__5__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="u-joint-center_1" file="head/u-joint-center_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="u-joint-center__10__1" file="head/u-joint-center__10__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="u-joint-center__11__1" file="head/u-joint-center__11__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="u-joint-center__1__1" file="head/u-joint-center__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="u-joint-center__2__1" file="head/u-joint-center__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="u-joint-center__3__1" file="head/u-joint-center__3__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="u-joint-center__4__1" file="head/u-joint-center__4__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="u-joint-center__5__1" file="head/u-joint-center__5__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="u-joint-center__6__1" file="head/u-joint-center__6__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="u-joint-center__7__1" file="head/u-joint-center__7__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="u-joint-center__8__1" file="head/u-joint-center__8__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="u-joint-center__9__1" file="head/u-joint-center__9__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="ultrasonic_1" file="head/ultrasonic_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="ultrasonic_2" file="head/ultrasonic_2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="usbhybrid_1" file="head/usbhybrid_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="usbhybrid_2" file="head/usbhybrid_2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="voltage-meter_1" file="torso/voltage-meter_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="yaw-waist-adapter-motor-exal_MIR1__1__1" file="pelvic_girdle/yaw-waist-adapter-motor-exal_MIR1__1__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="yaw-waist-adapter-motor-exal_MIR1__2__1" file="pelvic_girdle/yaw-waist-adapter-motor-exal_MIR1__2__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="yaw-waist-adapter-motor-exal_MIR1__3__1" file="pelvic_girdle/yaw-waist-adapter-motor-exal_MIR1__3__1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="yaw-waist-adapter-motor-exal_MIR1__4__1" file="pelvic_girdle/yaw-waist-adapter-motor-exal_MIR1__4__1.stl" scale="0.001 0.001 0.001"/>
+  </asset>
+
+  <worldbody>
+    <body name="pelvis" pos="0 0 1.02" childclass="dropbear">
+      <inertial pos="0 0 0" mass="9.0" diaginertia="0.08 0.06 0.06"/>
+      <freejoint name="floating_base"/>
+      <geom class="col" type="box" size="0.10 0.11 0.09"/>
+      <geom class="visual" mesh="bearing-rocker-rear__1__1" pos="0.105 0.05977 0.26338" quat="0.707107 0.707107 -0 0"/>
+      <geom class="visual" mesh="inner-rear-rocker-bracket_MIR_1" pos="0.105 0.05977 0.26338" quat="0.707107 0.707107 0 -0"/>
+      <geom class="visual" mesh="RMD-X10-S2_MIR4__1_Stator_1" pos="0.105 0.05977 0.26338" quat="0.707107 0.707107 -0 0"/>
+      <geom class="visual" mesh="butt-mag_1" pos="0.105 0.05977 0.26337" quat="0.707107 0.707107 -0 0"/>
+      <geom class="visual" mesh="butt-adapter-large-motor_1" pos="0.105 0.05977 0.26338" quat="0.707107 0.707107 0 -0"/>
+      <geom class="visual" mesh="bearing-torso-rocker-mount-rear_MIR_1" pos="0.105 0.05977 0.26338" quat="0.707107 0.707107 -0 0"/>
+      <geom class="visual" mesh="bearing-rocker-rear_1" pos="0.105 0.05977 0.26338" quat="0.707107 0.707107 -0 -0"/>
+      <geom class="visual" mesh="inner-rear-rocker-bracket_1" pos="0.105 0.05977 0.26338" quat="0.707107 0.707107 -0 0"/>
+      <geom class="visual" mesh="RMD-X10-S2_MIR4__2_Stator_1" pos="0.105 0.05977 0.26337" quat="0.707107 0.707107 0 -0"/>
+      <geom class="visual" mesh="butt-mag__1__1" pos="0.105 0.05977 0.26337" quat="0.707107 0.707107 -0 -0"/>
+      <geom class="visual" mesh="hip-motor-bracket-v5-right_MIR_MIR2_1" pos="0.105 0.05977 0.26338" quat="0.707107 0.707107 0 -0"/>
+      <geom class="visual" mesh="butt-center-rear-bracket_1" pos="0.105 0.05977 0.26337" quat="0.707107 0.707107 0 -0"/>
+      <geom class="visual" mesh="center-waist-aluminum-strap_1" pos="0.105 0.05977 0.26338" quat="0.707107 0.707107 0 -0"/>
+      <geom class="visual" mesh="100m__3__1" pos="0.105 0.05977 0.26338" quat="0.707107 0.707107 0 -0"/>
+      <geom class="visual" mesh="100m_1" pos="0.105 0.05977 0.26338" quat="0.707107 0.707107 -0 -0"/>
+      <geom class="visual" mesh="hips-front-mount_1" pos="0.105 0.05977 0.26338" quat="0.707107 0.707107 -0 0"/>
+      <geom class="visual" mesh="front-bearing-strap__1__1" pos="0.105 0.05977 0.26338" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="skateboard-bearing__5__1" pos="0.105 0.05977 0.26338" quat="0.707107 0.707107 -0 0"/>
+      <geom class="visual" mesh="skateboard-bearing__6__1" pos="0.105 0.05977 0.26338" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="center-bracket-waist-hips_1" pos="0.105 0.05977 0.26337" quat="0.707107 0.707107 -0 -0"/>
+      <geom class="visual" mesh="groin-square__1__1" pos="0.105 0.05977 0.26337" quat="0.707107 0.707107 0 -0"/>
+      <geom class="visual" mesh="groin-square_1" pos="0.105 0.05977 0.26338" quat="0.707107 0.707107 0 -0"/>
+      <geom class="visual" mesh="100m__1__1" pos="0.105 0.05977 0.26337" quat="0.707107 0.707107 -0 0"/>
+      <geom class="visual" mesh="front-bearing-strap__2__1" pos="0.105 0.05977 0.26337" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="skateboard-bearing__2__1" pos="0.105 0.05977 0.26337" quat="0.707107 0.707107 -0 -0"/>
+      <geom class="visual" mesh="skateboard-bearing__3__1" pos="0.105 0.05977 0.26337" quat="0.707107 0.707107 -0 -0"/>
+      <geom class="visual" mesh="front-bearing-strap_1" pos="0.105 0.05977 0.26337" quat="0.707107 0.707107 0 -0"/>
+      <geom class="visual" mesh="skateboard-bearing__1__1" pos="0.105 0.05977 0.26337" quat="0.707107 0.707107 -0 0"/>
+      <geom class="visual" mesh="skateboard-bearing__4__1" pos="0.105 0.05977 0.26337" quat="0.707107 0.707107 -0 0"/>
+      <geom class="visual" mesh="2020_200mm__1__1" pos="0.105 0.05977 0.26338" quat="0.707107 0.707107 -0 0"/>
+      <geom class="visual" mesh="butt-adapter-large-motor__1__1" pos="0.105 0.05977 0.26338" quat="0.707107 0.707107 -0 -0"/>
+      <geom class="visual" mesh="bearing-torso-rocker-mount-rear_1" pos="0.105 0.05977 0.26338" quat="0.707107 0.707107 -0 -0"/>
+      <geom class="visual" mesh="2020_100mm__5__1" pos="0.08534 0.0698 0.30234" quat="0.707107 0.707107 0 -0"/>
+      <geom class="visual" mesh="2020_100mm__6__1" pos="0.08533 0.0698 0.30234" quat="0.707107 0.707107 -0 0"/>
+      <geom class="visual" mesh="2020_100mm__7__1" pos="0.08534 0.0698 0.30234" quat="0.707107 0.707107 0 -0"/>
+      <geom class="visual" mesh="2020_100mm__3__1" pos="0.08533 0.0698 0.30233" quat="0.707107 0.707107 -0 -0"/>
+      <geom class="visual" mesh="2020_100mm__2__1" pos="0.08534 0.0698 0.30233" quat="0.707107 0.707107 -0 0"/>
+      <geom class="visual" mesh="2020_100mm__4__1" pos="0.08533 0.0698 0.30233" quat="0.707107 0.707107 0 -0"/>
+      <geom class="visual" mesh="2020_100mm__1__1" pos="0.08533 0.0698 0.30234" quat="0.707107 0.707107 0 0"/>
+      <site name="imu_pelvis" pos="0 0 0"/>
+      <camera name="track" pos="0 -2.6 0.4" xyaxes="1 0 0 0 0.3 1" mode="trackcom"/>
+
+      <body name="left_hip_pitch_link" pos="0 0.0610 0">
+        <inertial pos="0 0 0" mass="0.7" diaginertia="0.001 0.001 0.001"/>
+        <joint name="left_hip_pitch_joint" class="leg" axis="0 1 0" range="-2.0 2.0"/>
+        <body name="left_hip_roll_link" pos="0 0 0">
+          <inertial pos="0 0 0" mass="0.7" diaginertia="0.001 0.001 0.001"/>
+          <joint name="left_hip_roll_joint" class="leg" axis="1 0 0" range="-0.6 0.6"/>
+          <body name="left_thigh_link" pos="0 0 0">
+            <inertial pos="0 0 -0.235" mass="4.0" diaginertia="0.06 0.06 0.012"/>
+            <joint name="left_hip_yaw_joint" class="leg" axis="0 0 1" range="-0.6 0.6"/>
+            <geom class="col" type="capsule" fromto="0 0 -0.03 0 0 -0.470" size="0.06"/>
+            <geom class="visual" mesh="RMD-X10-S2_MIR4__2_Rotor_1" pos="0.105 -0.00123 0.26337" quat="0.707107 0.707107 -0 0"/>
+            <geom class="visual" mesh="yaw-waist-adapter-motor-exal_MIR1__2__1" pos="0.105 -0.00123 0.26337" quat="0.707107 0.707107 0 0"/>
+            <geom class="visual" mesh="motor-yaw-cap__2__1" pos="0.105 -0.00123 0.26337" quat="0.707107 0.707107 -0 0"/>
+            <geom class="visual" mesh="100m__2__1" pos="0.105 -0.00123 0.26337" quat="0.707107 0.707107 -0 0"/>
+            <geom class="visual" mesh="2020_100mm__7__1" pos="0.105 -0.00123 0.26337" quat="0.707107 0.707107 0 -0"/>
+            <geom class="visual" mesh="2020_100mm__2__1" pos="0.105 -0.00123 0.26337" quat="0.707107 0.707107 -0 0"/>
+            <geom class="visual" mesh="6band__4__1" pos="0.105 -0.00123 0.26337" quat="0.707107 0.707107 0 -0"/>
+            <geom class="visual" mesh="side-band-brick-double__3__1" pos="0.105 -0.00123 0.26337" quat="0.707107 0.707107 0 -0"/>
+            <geom class="visual" mesh="encoder-butt_1" pos="0.105 -0.00123 0.26337" quat="0.707107 0.707107 -0 0"/>
+            <geom class="visual" mesh="center-band-brick__5__1" pos="0.105 -0.00123 0.26337" quat="0.707107 0.707107 0 -0"/>
+            <geom class="visual" mesh="side-band-brick-double__2__1" pos="0.105 -0.00123 0.26337" quat="0.707107 0.707107 -0 0"/>
+            <geom class="visual" mesh="hip-roll-al-bracket_MIR__1__1" pos="0.105 -0.00123 0.26337" quat="0.707107 0.707107 -0 -0"/>
+            <geom class="visual" mesh="hip-roll-al-bracket_1" pos="0.105 -0.00123 0.26337" quat="0.707107 0.707107 0 -0"/>
+            <geom class="visual" mesh="RMD-X10-V3Stator_1" pos="0.105 -0.00123 0.26337" quat="0.707107 0.707107 -0 -0"/>
+            <geom class="visual" mesh="hard-limit_MIR_1" pos="0.105 -0.00123 0.26337" quat="0.707107 0.707107 -0 -0"/>
+            <geom class="visual" mesh="hip-roll-front-bracket-strap-motor__1__1" pos="0.105 -0.00123 0.26337" quat="0.707107 0.707107 0 0"/>
+            <geom class="visual" mesh="front-motor-roll-nut_1" pos="0.105 -0.00123 0.26337" quat="0.707107 0.707107 0 0"/>
+            <geom class="visual" mesh="hip-roll-front-bracket-strap-motor__3__1" pos="0.105 -0.00123 0.26337" quat="0.707107 0.707107 -0 0"/>
+            <geom class="visual" mesh="RMD-X10-V3Rotor_1" pos="0.105 -0.00123 0.26337" quat="0.707107 0.707107 -0 0"/>
+            <geom class="visual" mesh="2020_100mm__1__1" pos="0.105 -0.00123 0.26337" quat="0.707107 0.707107 0 0"/>
+            <geom class="visual" mesh="hip-roll-al-mot_MIR2__3__1" pos="0.105 -0.00123 0.26337" quat="0.707107 0.707107 -0 0"/>
+            <geom class="visual" mesh="hip-roll-al-mot_MIR2_1" pos="0.105 -0.00123 0.26337" quat="0.707107 0.707107 0 -0"/>
+            <geom class="visual" mesh="yaw-waist-adapter-motor-exal_MIR1__4__1" pos="0.105 -0.00123 0.26337" quat="0.707107 0.707107 -0 -0"/>
+            <geom class="visual" mesh="motor-yaw-cap__4__1" pos="0.105 -0.00123 0.26337" quat="0.707107 0.707107 -0 0"/>
+            <geom class="visual" mesh="encoder-magnet-leg_1" pos="0.105 -0.00123 0.26337" quat="0.707107 0.707107 -0 -0"/>
+            <geom class="visual" mesh="motor-yaw-cap__1__1" pos="0.105 -0.00123 0.26337" quat="0.707107 0.707107 -0 0"/>
+            <geom class="visual" mesh="LL_RMD-X10-S2_MIR4__3_Rotor_1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 -0 -0"/>
+            <geom class="visual" mesh="LL_RMD-X10-S2_MIR4__3_Stator_1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 0 -0"/>
+            <geom class="visual" mesh="LL_hip-motor-bracket-v5-right_MIR_1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 0 -0"/>
+            <geom class="visual" mesh="LL_leg-pitch-elastic__1__1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 0 -0"/>
+            <geom class="visual" mesh="LL_hip-motor-bracket-v5-right_MIR__1__1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 -0 0"/>
+            <geom class="visual" mesh="LL_leg-pitch-elastic__3__1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 0 -0"/>
+            <geom class="visual" mesh="LL_leg-pitch-elastic__2__1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 0 0"/>
+            <geom class="visual" mesh="LL_leg-pitch-elastic_1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 -0 -0"/>
+            <geom class="visual" mesh="LL_innner-thigh-magnet-encoder__1__1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 -0 0"/>
+            <geom class="visual" mesh="LL_RMD-X10-S2_MIR4Stator_1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 0 0"/>
+            <geom class="visual" mesh="LL_thigh-outer-encoder-mount__1__1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 0 0"/>
+            <geom class="visual" mesh="LL_limit-bracket-knee_1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 0 0"/>
+            <geom class="visual" mesh="LL_NO-NC_Bump_Switch__1__1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 -0 0"/>
+            <geom class="visual" mesh="LL_NO-NC_Bump_Switch_1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 0 -0"/>
+            <geom class="visual" mesh="LL_knee-bend-motor-bracket-hip_1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 -0 -0"/>
+            <geom class="visual" mesh="LL_skateboard-bearing__8__1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 -0 -0"/>
+            <geom class="visual" mesh="LL_knee-bend-motor-bracket-hip__1__1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 0 0"/>
+            <geom class="visual" mesh="LL_skateboard-bearing__15__1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 -0 -0"/>
+            <geom class="visual" mesh="LL_RMD-X10-S2_MIR4Rotor_1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 0 0"/>
+            <geom class="visual" mesh="LL_hip-ex-al-base_MIR_1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 -0 0"/>
+            <geom class="visual" mesh="LL_motorcap-KNEE_MIR_1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 0 0"/>
+            <geom class="visual" mesh="LL_2020_300mm__1__1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 -0 -0"/>
+            <geom class="visual" mesh="LL_multiplex-stack_1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 -0 -0"/>
+            <geom class="visual" mesh="LL_thigh-nub_1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 -0 0"/>
+            <geom class="visual" mesh="LL_knee-lock-2-b_1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 0 0"/>
+            <geom class="visual" mesh="LL_knee-lock-2_1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 -0 0"/>
+            <geom class="visual" mesh="LL_bearingstrap__1__1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 0 0"/>
+            <geom class="visual" mesh="LL_flank-front-flipped_1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 -0 -0"/>
+            <geom class="visual" mesh="LL_flank_1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 -0 -0"/>
+            <geom class="visual" mesh="LL_flank__1__1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 -0 0"/>
+            <geom class="visual" mesh="LL_magmount__1__1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 -0 -0"/>
+            <geom class="visual" mesh="LL_bearingstrap-inner-thigh_1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 0 0"/>
+            <geom class="visual" mesh="LL_2020_150mm__1___1__1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 -0 -0"/>
+            <geom class="visual" mesh="LL_2020_100mm__12__1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 0 0"/>
+            <geom class="visual" mesh="LL_6band__5__1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 0 0"/>
+            <geom class="visual" mesh="LL_leg-thigh-knee-support-bottom_1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 0 -0"/>
+            <geom class="visual" mesh="LL_thigh-bracket_1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 0 -0"/>
+            <geom class="visual" mesh="LL_flank-front_1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 -0 -0"/>
+            <geom class="visual" mesh="LL_skateboard-bearing__9__1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 -0 -0"/>
+            <geom class="visual" mesh="LL_bearingstrap_1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 -0 -0"/>
+            <geom class="visual" mesh="LL_2020_300mm__2__1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 0 -0"/>
+            <geom class="visual" mesh="LL_double-bracket_1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 -0 0"/>
+            <geom class="visual" mesh="LL_flank-front__1__1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 0 0"/>
+            <geom class="visual" mesh="LL_skateboard-bearing_1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 -0 -0"/>
+            <geom class="visual" mesh="LL_skateboard-bearing__11__1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 -0 -0"/>
+            <geom class="visual" mesh="LL_skateboard-bearing__20__1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 -0 -0"/>
+            <geom class="visual" mesh="LL_skateboard-bearing__10__1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 -0 -0"/>
+            <geom class="visual" mesh="LL_skateboard-bearing__16__1" pos="0.12711 0.00446 -0.08362" quat="0.766044 0.642788 -0 -0"/>
+            <body name="left_shank_link" pos="0 0 -0.470">
+              <inertial pos="0 0 -0.205" mass="2.6" diaginertia="0.045 0.045 0.008"/>
+              <joint name="left_knee_joint" class="leg" axis="0 1 0" range="0 2.3"/>
+              <geom class="col" type="capsule" fromto="0 0 -0.02 0 0 -0.410" size="0.05"/>
+              <geom class="visual" mesh="LL_skateboard-bearing__13__1" pos="0.12711 0.00446 0.38638" quat="0.766044 0.642788 -0 -0"/>
+              <geom class="visual" mesh="LL_conjstraint-knee-test-oute_1" pos="0.12711 0.00446 0.38638" quat="0.766044 0.642788 -0 0"/>
+              <geom class="visual" mesh="LL_skateboard-bearing__12__1" pos="0.12711 0.00446 0.38638" quat="0.766044 0.642788 -0 -0"/>
+              <geom class="visual" mesh="LL_skateboard-bearing__14__1" pos="0.12711 0.00446 0.38638" quat="0.766044 0.642788 -0 -0"/>
+              <geom class="visual" mesh="LL_conjstraint-knee-test-oute_MIR_1" pos="0.12711 0.00446 0.38638" quat="0.766044 0.642788 -0 -0"/>
+              <geom class="visual" mesh="LL_skateboard-bearing__17__1" pos="0.12711 0.00446 0.38638" quat="0.766044 0.642788 -0 -0"/>
+              <geom class="visual" mesh="LL_knee-strap-second-test__1__1" pos="0.12711 0.00446 0.38638" quat="0.766044 0.642788 -0 -0"/>
+              <geom class="visual" mesh="LL_skateboard-bearing__19__1" pos="0.12711 0.00446 0.38638" quat="0.766044 0.642788 -0 -0"/>
+              <geom class="visual" mesh="LL_double-bracket-10deg_MIR_MIR_MIR_1" pos="0.12711 0.00446 0.38638" quat="0.766044 0.642788 0 0"/>
+              <geom class="visual" mesh="LL_400mmexal_MIR2_MIR3_1" pos="0.12711 0.00446 0.38638" quat="0.766044 0.642788 -0 0"/>
+              <geom class="visual" mesh="LL_2020_400mm_1" pos="0.12711 0.00446 0.38638" quat="0.766044 0.642788 0 0"/>
+              <geom class="visual" mesh="LL_motor-calf-exal-mount_4" pos="0.12711 0.00446 0.38638" quat="0.766044 0.642788 -0 0"/>
+              <geom class="visual" mesh="LL_RMD-X8-Pro_MIR8_MIR1_2" pos="0.12711 0.00446 0.38638" quat="0.766044 0.642788 -0 0"/>
+              <geom class="visual" mesh="LL_calf-skin_1" pos="0.12711 0.00446 0.38638" quat="0.766044 0.642788 -0 -0"/>
+              <geom class="visual" mesh="LL_calf-skin_flip_1" pos="0.12711 0.00446 0.38638" quat="0.766044 0.642788 -0 -0"/>
+              <geom class="visual" mesh="LL_calf-cover_1" pos="0.12711 0.00446 0.38638" quat="0.766044 0.642788 0 0"/>
+              <geom class="visual" mesh="LL_bearing-sensor-adapter_1" pos="0.12711 0.00446 0.38638" quat="0.766044 0.642788 -0 0"/>
+              <geom class="visual" mesh="LL_bearing-sensor-adapter-arm_1" pos="0.12711 0.00446 0.38638" quat="0.766044 0.642788 -0 -0"/>
+              <geom class="visual" mesh="LL_RMD-X8-Pro_MIR8_MIR1_1" pos="0.12711 0.00446 0.38638" quat="0.766044 0.642788 -0 -0"/>
+              <geom class="visual" mesh="LL_motor-calf-exal-mount_1" pos="0.12711 0.00446 0.38638" quat="0.766044 0.642788 0 0"/>
+              <geom class="visual" mesh="LL_motor-calf-exal-mount_2" pos="0.12711 0.00446 0.38638" quat="0.766044 0.642788 -0 -0"/>
+              <geom class="visual" mesh="LL_calf-cover_2" pos="0.12711 0.00446 0.38638" quat="0.766044 0.642788 0 0"/>
+              <geom class="visual" mesh="LL_bearing-sensor-adapter_2" pos="0.12711 0.00446 0.38638" quat="0.766044 0.642788 -0 0"/>
+              <geom class="visual" mesh="LL_bearing-sensor-adapter-arm_2" pos="0.12711 0.00446 0.38638" quat="0.766044 0.642788 0 0"/>
+              <geom class="visual" mesh="LL_motor-calf-exal-mount_3" pos="0.12711 0.00446 0.38638" quat="0.766044 0.642788 -0 0"/>
+              <geom class="visual" mesh="LL_calf-motor-driver-ext_2" pos="0.12711 0.00446 0.38638" quat="0.766044 0.642788 -0 -0"/>
+              <geom class="visual" mesh="LL_calf-motor-driver-ext_1" pos="0.12711 0.00446 0.38638" quat="0.766044 0.642788 -0 0"/>
+              <geom class="visual" mesh="LL_290mm-tie-rod_v1_1" pos="0.12711 0.00446 0.38638" quat="0.766044 0.642788 0 0"/>
+              <geom class="visual" mesh="LL_knee-strap-second-test_1" pos="0.12711 0.00446 0.38638" quat="0.766044 0.642788 0 0"/>
+              <geom class="visual" mesh="LL_skateboard-bearing__18__1" pos="0.12711 0.00446 0.38638" quat="0.766044 0.642788 -0 -0"/>
+              <body name="left_ankle_pitch_link" pos="0 0 -0.410">
+                <inertial pos="0 0 0" mass="0.4" diaginertia="0.0006 0.0006 0.0006"/>
+                <joint name="left_ankle_pitch_joint" class="ankle" axis="0 1 0" range="-0.9 0.6"/>
+                <body name="left_foot_link" pos="0 0 0">
+                  <inertial pos="0.04 0 -0.11" mass="1.05" diaginertia="0.003 0.006 0.006"/>
+                  <joint name="left_ankle_roll_joint" class="ankle" axis="1 0 0" range="-0.5 0.5"/>
+                  <geom class="foot" name="left_foot_col" type="box" pos="0.04 0 -0.11" size="0.12 0.06 0.03"/>
+                  <geom class="visual" mesh="LL_calf-lower-bracket_left_1" pos="0.12711 0.00446 0.79638" quat="0.766044 0.642788 0 0"/>
+                  <geom class="visual" mesh="LL_calf-lower-bracket_1" pos="0.12711 0.00446 0.79638" quat="0.766044 0.642788 -0 0"/>
+                  <geom class="visual" mesh="LL_ankle-thick_1" pos="0.12711 0.00446 0.79638" quat="0.766044 0.642788 0 0"/>
+                  <geom class="visual" mesh="LL_ankle-side-bracket_2" pos="0.12711 0.00446 0.79638" quat="0.766044 0.642788 0 0"/>
+                  <geom class="visual" mesh="LL_ankle-side-bracket_1" pos="0.12711 0.00446 0.79638" quat="0.766044 0.642788 0 -0"/>
+                  <geom class="visual" mesh="LL_210mm-tie-rod_v1_1" pos="0.12711 0.00446 0.79638" quat="0.766044 0.642788 -0 -0"/>
+                  <geom class="visual" mesh="LL_basis_left_1" pos="0.12711 0.00446 0.79638" quat="0.766044 0.642788 0 0"/>
+                  <geom class="visual" mesh="LL_skateboard-bearing_left_2" pos="0.12711 0.00446 0.79638" quat="0.766044 0.642788 -0 0"/>
+                  <geom class="visual" mesh="LL_heel-bracket_left_1" pos="0.12711 0.00446 0.79638" quat="0.766044 0.642788 -0 0"/>
+                  <geom class="visual" mesh="LL_tie-rod-ankle-brackket_left1_1" pos="0.12711 0.00446 0.79638" quat="0.766044 0.642788 -0 -0"/>
+                  <geom class="visual" mesh="LL_foot-imu-strap_1" pos="0.12711 0.00446 0.79638" quat="0.766044 0.642788 0 -0"/>
+                  <geom class="visual" mesh="LL_mpu1_1" pos="0.12711 0.00446 0.79638" quat="0.766044 0.642788 -0 0"/>
+                  <geom class="visual" mesh="LL_2020_150mm__6__1" pos="0.12711 0.00446 0.79638" quat="0.766044 0.642788 0 -0"/>
+                  <geom class="visual" mesh="LL_wire-clip_1" pos="0.12711 0.00446 0.79638" quat="0.766044 0.642788 0 0"/>
+                  <geom class="visual" mesh="LL_heel-topleft_1" pos="0.12711 0.00446 0.79638" quat="0.766044 0.642788 0 -0"/>
+                  <geom class="visual" mesh="LL_heel-bracketleft_1" pos="0.12711 0.00446 0.79638" quat="0.766044 0.642788 0 0"/>
+                  <geom class="visual" mesh="LL_ankle-motor-driver-bracketleft_1" pos="0.12711 0.00446 0.79638" quat="0.766044 0.642788 0 -0"/>
+                  <geom class="visual" mesh="LL_new-heel_1" pos="0.12711 0.00446 0.79638" quat="0.766044 0.642788 0 0"/>
+                  <geom class="visual" mesh="LL_heel-connector_1" pos="0.12711 0.00446 0.79638" quat="0.766044 0.642788 0 -0"/>
+                  <geom class="visual" mesh="LL_new-heel-opposing_1" pos="0.12711 0.00446 0.79638" quat="0.766044 0.642788 0 -0"/>
+                  <geom class="visual" mesh="LL_heel-top_MIRleft_1" pos="0.12711 0.00446 0.79638" quat="0.766044 0.642788 0 -0"/>
+                  <geom class="visual" mesh="LL_ankle-motor-driver-bracket_left_1" pos="0.12711 0.00446 0.79638" quat="0.766044 0.642788 -0 -0"/>
+                  <geom class="visual" mesh="LL_heel-roller_1" pos="0.12711 0.00446 0.79638" quat="0.766044 0.642788 0 -0"/>
+                  <geom class="visual" mesh="LL_tie-rod-ankle-brackket_left_1" pos="0.12711 0.00446 0.79638" quat="0.766044 0.642788 0 -0"/>
+                  <geom class="visual" mesh="LL_2020_150mm__6__2" pos="0.12711 0.00446 0.79638" quat="0.766044 0.642788 -0 0"/>
+                  <geom class="visual" mesh="LL_toes-rotor_1" pos="0.12711 0.00446 0.79638" quat="0.766044 0.642788 -0 -0"/>
+                  <geom class="visual" mesh="LL_toes_1" pos="0.12711 0.00446 0.79638" quat="0.766044 0.642788 0 -0"/>
+                  <geom class="visual" mesh="LL_foot-top_1" pos="0.12711 0.00446 0.79638" quat="0.766044 0.642788 -0 -0"/>
+                  <geom class="visual" mesh="LL_skateboard-bearing_left_1" pos="0.12711 0.00446 0.79638" quat="0.766044 0.642788 -0 -0"/>
+                  <site name="left_foot" pos="0.04 0 -0.14"/>
+                  <site name="imu_left_foot" pos="0 0 0" group="5"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="right_hip_pitch_link" pos="0 -0.0610 0">
+        <inertial pos="0 0 0" mass="0.7" diaginertia="0.001 0.001 0.001"/>
+        <joint name="right_hip_pitch_joint" class="leg" axis="0 1 0" range="-2.0 2.0"/>
+        <body name="right_hip_roll_link" pos="0 0 0">
+          <inertial pos="0 0 0" mass="0.7" diaginertia="0.001 0.001 0.001"/>
+          <joint name="right_hip_roll_joint" class="leg" axis="1 0 0" range="-0.6 0.6"/>
+          <body name="right_thigh_link" pos="0 0 0">
+            <inertial pos="0 0 -0.235" mass="4.0" diaginertia="0.06 0.06 0.012"/>
+            <joint name="right_hip_yaw_joint" class="leg" axis="0 0 1" range="-0.6 0.6"/>
+            <geom class="col" type="capsule" fromto="0 0 -0.03 0 0 -0.470" size="0.06"/>
+            <geom class="visual" mesh="RMD-X10-S2_MIR4__1_Rotor_1" pos="0.105 0.12077 0.26337" quat="0.707107 0.707107 0 0"/>
+            <geom class="visual" mesh="yaw-waist-adapter-motor-exal_MIR1__1__1" pos="0.105 0.12077 0.26337" quat="0.707107 0.707107 -0 -0"/>
+            <geom class="visual" mesh="motor-yaw-cap__3__1" pos="0.105 0.12077 0.26337" quat="0.707107 0.707107 -0 -0"/>
+            <geom class="visual" mesh="100m__4__1" pos="0.105 0.12077 0.26337" quat="0.707107 0.707107 -0 -0"/>
+            <geom class="visual" mesh="2020_100mm__3__1" pos="0.105 0.12077 0.26337" quat="0.707107 0.707107 -0 -0"/>
+            <geom class="visual" mesh="2020_100mm__5__1" pos="0.105 0.12077 0.26337" quat="0.707107 0.707107 0 -0"/>
+            <geom class="visual" mesh="6band__3__1" pos="0.105 0.12077 0.26337" quat="0.707107 0.707107 -0 0"/>
+            <geom class="visual" mesh="side-band-brick-double__1__1" pos="0.105 0.12077 0.26337" quat="0.707107 0.707107 0 -0"/>
+            <geom class="visual" mesh="center-band-brick__6__1" pos="0.105 0.12077 0.26337" quat="0.707107 0.707107 -0 -0"/>
+            <geom class="visual" mesh="encoder-butt__1__1" pos="0.105 0.12077 0.26337" quat="0.707107 0.707107 0 0"/>
+            <geom class="visual" mesh="side-band-brick-double_1" pos="0.105 0.12077 0.26337" quat="0.707107 0.707107 0 0"/>
+            <geom class="visual" mesh="hip-roll-al-bracket_MIR_1" pos="0.105 0.12077 0.26337" quat="0.707107 0.707107 0 0"/>
+            <geom class="visual" mesh="RMD-X10-V3__1_Stator_1" pos="0.105 0.12077 0.26337" quat="0.707107 0.707107 0 -0"/>
+            <geom class="visual" mesh="hard-limit_1" pos="0.105 0.12077 0.26337" quat="0.707107 0.707107 0 0"/>
+            <geom class="visual" mesh="hip-roll-front-bracket-strap-motor__2__1" pos="0.105 0.12077 0.26337" quat="0.707107 0.707107 0 -0"/>
+            <geom class="visual" mesh="front-motor-roll-nut__1__1" pos="0.105 0.12077 0.26337" quat="0.707107 0.707107 -0 -0"/>
+            <geom class="visual" mesh="hip-roll-front-bracket-strap-motor_1" pos="0.105 0.12077 0.26337" quat="0.707107 0.707107 -0 0"/>
+            <geom class="visual" mesh="hip-roll-al-bracket__1__1" pos="0.105 0.12077 0.26337" quat="0.707107 0.707107 -0 0"/>
+            <geom class="visual" mesh="RMD-X10-V3__1_Rotor_1" pos="0.105 0.12077 0.26337" quat="0.707107 0.707107 -0 -0"/>
+            <geom class="visual" mesh="2020_100mm__6__1" pos="0.105 0.12077 0.26337" quat="0.707107 0.707107 -0 0"/>
+            <geom class="visual" mesh="hip-roll-al-mot_MIR2__1__1" pos="0.105 0.12077 0.26337" quat="0.707107 0.707107 0 0"/>
+            <geom class="visual" mesh="hip-roll-al-mot_MIR2__2__1" pos="0.105 0.12077 0.26337" quat="0.707107 0.707107 -0 -0"/>
+            <geom class="visual" mesh="hip-yaw-chromatic-encoder_1" pos="0.105 0.12077 0.26337" quat="0.707107 0.707107 -0 0"/>
+            <geom class="visual" mesh="yaw-waist-adapter-motor-exal_MIR1__3__1" pos="0.105 0.12077 0.26337" quat="0.707107 0.707107 0 -0"/>
+            <geom class="visual" mesh="motor-yaw-cap__5__1" pos="0.105 0.12077 0.26337" quat="0.707107 0.707107 0 0"/>
+            <geom class="visual" mesh="encoder-magnet-leg__1__1" pos="0.105 0.12077 0.26337" quat="0.707107 0.707107 -0 0"/>
+            <geom class="visual" mesh="motor-yaw-cap_1" pos="0.105 0.12077 0.26337" quat="0.707107 0.707107 -0 -0"/>
+            <geom class="visual" mesh="RL_RMD-X10-S2_MIR4__3_Rotor_1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 -0 -0"/>
+            <geom class="visual" mesh="RL_RMD-X10-S2_MIR4__3_Stator_1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 -0 -0"/>
+            <geom class="visual" mesh="RL_hip-motor-bracket-v5-right_MIR_1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 0 0"/>
+            <geom class="visual" mesh="RL_leg-pitch-elastic__1__1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 -0 0"/>
+            <geom class="visual" mesh="RL_hip-motor-bracket-v5-right_MIR__1__1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 -0 0"/>
+            <geom class="visual" mesh="RL_leg-pitch-elastic__3__1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 -0 0"/>
+            <geom class="visual" mesh="RL_leg-pitch-elastic__2__1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 0 -0"/>
+            <geom class="visual" mesh="RL_leg-pitch-elastic_1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 0 0"/>
+            <geom class="visual" mesh="RL_innner-thigh-magnet-encoder__1__1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 -0 -0"/>
+            <geom class="visual" mesh="RL_RMD-X10-S2_MIR4Stator_1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 -0 0"/>
+            <geom class="visual" mesh="RL_thigh-outer-encoder-mount__1__1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 -0 -0"/>
+            <geom class="visual" mesh="RL_limit-bracket-knee_1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 0 0"/>
+            <geom class="visual" mesh="RL_NO-NC_Bump_Switch__1__1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 0 0"/>
+            <geom class="visual" mesh="RL_NO-NC_Bump_Switch_1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 0 0"/>
+            <geom class="visual" mesh="RL_knee-bend-motor-bracket-hip_1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 -0 -0"/>
+            <geom class="visual" mesh="RL_skateboard-bearing__8__1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 -0 -0"/>
+            <geom class="visual" mesh="RL_knee-bend-motor-bracket-hip__1__1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 -0 -0"/>
+            <geom class="visual" mesh="RL_skateboard-bearing__15__1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 -0 -0"/>
+            <geom class="visual" mesh="RL_RMD-X10-S2_MIR4Rotor_1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 -0 0"/>
+            <geom class="visual" mesh="RL_hip-ex-al-base_MIR_1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 0 0"/>
+            <geom class="visual" mesh="RL_motorcap-KNEE_MIR_1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 0 -0"/>
+            <geom class="visual" mesh="RL_2020_300mm__1__1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 0 -0"/>
+            <geom class="visual" mesh="RL_multiplex-stack_1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 0 0"/>
+            <geom class="visual" mesh="RL_thigh-nub_1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 0 -0"/>
+            <geom class="visual" mesh="RL_knee-lock-2-b_1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 0 0"/>
+            <geom class="visual" mesh="RL_knee-lock-2_1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 0 0"/>
+            <geom class="visual" mesh="RL_bearingstrap__1__1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 -0 -0"/>
+            <geom class="visual" mesh="RL_flank-front-flipped_1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 0 -0"/>
+            <geom class="visual" mesh="RL_flank_1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 -0 0"/>
+            <geom class="visual" mesh="RL_flank__1__1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 -0 0"/>
+            <geom class="visual" mesh="RL_magmount__1__1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 0 -0"/>
+            <geom class="visual" mesh="RL_bearingstrap-inner-thigh_1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 0 0"/>
+            <geom class="visual" mesh="RL_2020_150mm__1___1__1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 0 0"/>
+            <geom class="visual" mesh="RL_2020_100mm__12__1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 0 0"/>
+            <geom class="visual" mesh="RL_6band__5__1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 0 0"/>
+            <geom class="visual" mesh="RL_leg-thigh-knee-support-bottom_1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 0 0"/>
+            <geom class="visual" mesh="RL_thigh-bracket_1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 0 -0"/>
+            <geom class="visual" mesh="RL_flank-front_1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 -0 0"/>
+            <geom class="visual" mesh="RL_skateboard-bearing__9__1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 -0 -0"/>
+            <geom class="visual" mesh="RL_bearingstrap_1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 0 0"/>
+            <geom class="visual" mesh="RL_2020_300mm__2__1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 -0 -0"/>
+            <geom class="visual" mesh="RL_double-bracket_1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 -0 0"/>
+            <geom class="visual" mesh="RL_flank-front__1__1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 -0 0"/>
+            <geom class="visual" mesh="RL_skateboard-bearing_1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 -0 -0"/>
+            <geom class="visual" mesh="RL_skateboard-bearing__11__1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 -0 -0"/>
+            <geom class="visual" mesh="RL_skateboard-bearing__20__1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 -0 -0"/>
+            <geom class="visual" mesh="RL_skateboard-bearing__10__1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 -0 -0"/>
+            <geom class="visual" mesh="RL_skateboard-bearing__16__1" pos="0.12707 -0.00465 -0.08351" quat="0.642788 0.766044 -0 -0"/>
+            <body name="right_shank_link" pos="0 0 -0.470">
+              <inertial pos="0 0 -0.205" mass="2.6" diaginertia="0.045 0.045 0.008"/>
+              <joint name="right_knee_joint" class="leg" axis="0 1 0" range="0 2.3"/>
+              <geom class="col" type="capsule" fromto="0 0 -0.02 0 0 -0.410" size="0.05"/>
+              <geom class="visual" mesh="RL_skateboard-bearing__13__1" pos="0.12707 -0.00465 0.38649" quat="0.642788 0.766044 -0 -0"/>
+              <geom class="visual" mesh="RL_conjstraint-knee-test-oute_1" pos="0.12707 -0.00465 0.38649" quat="0.642788 0.766044 0 0"/>
+              <geom class="visual" mesh="RL_skateboard-bearing__12__1" pos="0.12707 -0.00465 0.38649" quat="0.642788 0.766044 -0 -0"/>
+              <geom class="visual" mesh="RL_skateboard-bearing__14__1" pos="0.12707 -0.00465 0.38649" quat="0.642788 0.766044 -0 -0"/>
+              <geom class="visual" mesh="RL_conjstraint-knee-test-oute_MIR_1" pos="0.12707 -0.00465 0.38649" quat="0.642788 0.766044 0 -0"/>
+              <geom class="visual" mesh="RL_skateboard-bearing__17__1" pos="0.12707 -0.00465 0.38649" quat="0.642788 0.766044 -0 -0"/>
+              <geom class="visual" mesh="RL_knee-strap-second-test__1__1" pos="0.12707 -0.00465 0.38649" quat="0.642788 0.766044 -0 -0"/>
+              <geom class="visual" mesh="RL_skateboard-bearing__19__1" pos="0.12707 -0.00465 0.38649" quat="0.642788 0.766044 -0 -0"/>
+              <geom class="visual" mesh="RL_double-bracket-10deg_MIR_MIR_MIR_1" pos="0.12707 -0.00465 0.38649" quat="0.642788 0.766044 -0 -0"/>
+              <geom class="visual" mesh="RL_400mmexal_MIR2_MIR3_1" pos="0.12707 -0.00465 0.38649" quat="0.642788 0.766044 0 0"/>
+              <geom class="visual" mesh="RL_2020_400mm_1" pos="0.12707 -0.00465 0.38649" quat="0.642788 0.766044 -0 0"/>
+              <geom class="visual" mesh="RL_motor-calf-exal-mount_4" pos="0.12707 -0.00465 0.38649" quat="0.642788 0.766044 -0 -0"/>
+              <geom class="visual" mesh="RL_RMD-X8-Pro_MIR8_MIR1_2" pos="0.12707 -0.00465 0.38649" quat="0.642788 0.766044 0 -0"/>
+              <geom class="visual" mesh="RL_calf-skin_1" pos="0.12707 -0.00465 0.38649" quat="0.642788 0.766044 -0 0"/>
+              <geom class="visual" mesh="RL_calf-skin_flip_1" pos="0.12707 -0.00465 0.38649" quat="0.642788 0.766044 0 0"/>
+              <geom class="visual" mesh="RL_calf-cover_1" pos="0.12707 -0.00465 0.38649" quat="0.642788 0.766044 -0 0"/>
+              <geom class="visual" mesh="RL_bearing-sensor-adapter_1" pos="0.12707 -0.00465 0.38649" quat="0.642788 0.766044 0 -0"/>
+              <geom class="visual" mesh="RL_bearing-sensor-adapter-arm_1" pos="0.12707 -0.00465 0.38649" quat="0.642788 0.766044 0 -0"/>
+              <geom class="visual" mesh="RL_RMD-X8-Pro_MIR8_MIR1_1" pos="0.12707 -0.00465 0.38649" quat="0.642788 0.766044 0 0"/>
+              <geom class="visual" mesh="RL_motor-calf-exal-mount_1" pos="0.12707 -0.00465 0.38649" quat="0.642788 0.766044 -0 -0"/>
+              <geom class="visual" mesh="RL_motor-calf-exal-mount_2" pos="0.12707 -0.00465 0.38649" quat="0.642788 0.766044 0 -0"/>
+              <geom class="visual" mesh="RL_calf-cover_2" pos="0.12707 -0.00465 0.38649" quat="0.642788 0.766044 0 0"/>
+              <geom class="visual" mesh="RL_bearing-sensor-adapter_2" pos="0.12707 -0.00465 0.38649" quat="0.642788 0.766044 0 0"/>
+              <geom class="visual" mesh="RL_bearing-sensor-adapter-arm_2" pos="0.12707 -0.00465 0.38649" quat="0.642788 0.766044 -0 0"/>
+              <geom class="visual" mesh="RL_motor-calf-exal-mount_3" pos="0.12707 -0.00465 0.38649" quat="0.642788 0.766044 -0 0"/>
+              <geom class="visual" mesh="RL_calf-motor-driver-ext_2" pos="0.12707 -0.00465 0.38649" quat="0.642788 0.766044 -0 -0"/>
+              <geom class="visual" mesh="RL_calf-motor-driver-ext_1" pos="0.12707 -0.00465 0.38649" quat="0.642788 0.766044 -0 -0"/>
+              <geom class="visual" mesh="RL_290mm-tie-rod_v1_1" pos="0.12707 -0.00466 0.38649" quat="0.642787 0.766045 0 1e-06"/>
+              <geom class="visual" mesh="RL_knee-strap-second-test_1" pos="0.12707 -0.00465 0.38649" quat="0.642788 0.766044 -0 0"/>
+              <geom class="visual" mesh="RL_skateboard-bearing__18__1" pos="0.12707 -0.00465 0.38649" quat="0.642788 0.766044 -0 -0"/>
+              <body name="right_ankle_pitch_link" pos="0 0 -0.410">
+                <inertial pos="0 0 0" mass="0.4" diaginertia="0.0006 0.0006 0.0006"/>
+                <joint name="right_ankle_pitch_joint" class="ankle" axis="0 1 0" range="-0.9 0.6"/>
+                <body name="right_foot_link" pos="0 0 0">
+                  <inertial pos="0.04 0 -0.11" mass="1.05" diaginertia="0.003 0.006 0.006"/>
+                  <joint name="right_ankle_roll_joint" class="ankle" axis="1 0 0" range="-0.5 0.5"/>
+                  <geom class="foot" name="right_foot_col" type="box" pos="0.04 0 -0.11" size="0.12 0.06 0.03"/>
+                  <geom class="visual" mesh="RL_calf-lower-bracket_left_1" pos="0.12707 -0.00465 0.79649" quat="0.642788 0.766044 -0 -0"/>
+                  <geom class="visual" mesh="RL_calf-lower-bracket_1" pos="0.12707 -0.00465 0.79649" quat="0.642788 0.766044 0 -0"/>
+                  <geom class="visual" mesh="RL_ankle-thick_1" pos="0.12707 -0.00465 0.79649" quat="0.642788 0.766044 -0 -0"/>
+                  <geom class="visual" mesh="RL_ankle-side-bracket_2" pos="0.12707 -0.00465 0.79649" quat="0.642788 0.766044 0 0"/>
+                  <geom class="visual" mesh="RL_ankle-side-bracket_1" pos="0.12707 -0.00465 0.79649" quat="0.642788 0.766044 -0 0"/>
+                  <geom class="visual" mesh="RL_210mm-tie-rod_v1_1" pos="0.12707 -0.00466 0.79649" quat="0.642787 0.766045 1e-06 -0"/>
+                  <geom class="visual" mesh="RL_basis_left_1" pos="0.12707 -0.00465 0.79649" quat="0.642788 0.766044 0 0"/>
+                  <geom class="visual" mesh="RL_skateboard-bearing_left_2" pos="0.12707 -0.00465 0.79649" quat="0.642788 0.766044 -0 0"/>
+                  <geom class="visual" mesh="RL_heel-bracket_left_1" pos="0.12707 -0.00465 0.79649" quat="0.642788 0.766044 -0 -0"/>
+                  <geom class="visual" mesh="RL_tie-rod-ankle-brackket_left1_1" pos="0.12707 -0.00465 0.79649" quat="0.642788 0.766044 -0 -0"/>
+                  <geom class="visual" mesh="RL_foot-imu-strap_1" pos="0.12707 -0.00465 0.79649" quat="0.642788 0.766044 -0 0"/>
+                  <geom class="visual" mesh="RL_mpu1_1" pos="0.12707 -0.00465 0.79649" quat="0.642788 0.766044 0 -0"/>
+                  <geom class="visual" mesh="RL_2020_150mm__6__1" pos="0.12707 -0.00465 0.79649" quat="0.642788 0.766044 0 0"/>
+                  <geom class="visual" mesh="RL_wire-clip_1" pos="0.12707 -0.00465 0.79649" quat="0.642788 0.766044 0 0"/>
+                  <geom class="visual" mesh="RL_heel-topleft_1" pos="0.12707 -0.00465 0.79649" quat="0.642788 0.766044 -0 -0"/>
+                  <geom class="visual" mesh="RL_heel-bracketleft_1" pos="0.12707 -0.00465 0.79649" quat="0.642788 0.766044 -0 -0"/>
+                  <geom class="visual" mesh="RL_ankle-motor-driver-bracketleft_1" pos="0.12707 -0.00465 0.79649" quat="0.642788 0.766044 0 0"/>
+                  <geom class="visual" mesh="RL_new-heel_1" pos="0.12707 -0.00465 0.79649" quat="0.642788 0.766044 0 -0"/>
+                  <geom class="visual" mesh="RL_heel-connector_1" pos="0.12707 -0.00465 0.79649" quat="0.642788 0.766044 0 -0"/>
+                  <geom class="visual" mesh="RL_new-heel-opposing_1" pos="0.12707 -0.00465 0.79649" quat="0.642788 0.766044 -0 -0"/>
+                  <geom class="visual" mesh="RL_heel-top_MIRleft_1" pos="0.12707 -0.00465 0.79649" quat="0.642788 0.766044 0 0"/>
+                  <geom class="visual" mesh="RL_ankle-motor-driver-bracket_left_1" pos="0.12707 -0.00465 0.79649" quat="0.642788 0.766044 0 -0"/>
+                  <geom class="visual" mesh="RL_heel-roller_1" pos="0.12707 -0.00465 0.79649" quat="0.642788 0.766044 -0 -0"/>
+                  <geom class="visual" mesh="RL_tie-rod-ankle-brackket_left_1" pos="0.12707 -0.00465 0.79649" quat="0.642788 0.766044 0 0"/>
+                  <geom class="visual" mesh="RL_2020_150mm__6__2" pos="0.12707 -0.00465 0.79649" quat="0.642788 0.766044 -0 0"/>
+                  <geom class="visual" mesh="RL_toes-rotor_1" pos="0.12707 -0.00465 0.79649" quat="0.642788 0.766044 0 0"/>
+                  <geom class="visual" mesh="RL_toes_1" pos="0.12707 -0.00465 0.79649" quat="0.642788 0.766044 0 0"/>
+                  <geom class="visual" mesh="RL_foot-top_1" pos="0.12707 -0.00465 0.79649" quat="0.642788 0.766044 0 -0"/>
+                  <geom class="visual" mesh="RL_skateboard-bearing_left_1" pos="0.12707 -0.00465 0.79649" quat="0.642788 0.766044 -0 -0"/>
+                  <site name="right_foot" pos="0.04 0 -0.14"/>
+                  <site name="imu_right_foot" pos="0 0 0" group="5"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+
+      <body name="torso_link" pos="0 0 0">
+        <inertial pos="0 0 0.28" mass="15.0" diaginertia="0.18 0.15 0.08"/>
+        <joint name="waist_yaw_joint" class="waist" axis="0 0 1" range="-1.0 1.0"/>
+        <geom class="col" type="box" pos="0 0 0.30" size="0.11 0.13 0.22"/>
+      <geom class="visual" mesh="base_link" pos="0.08533 0.0698 0.30233" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="neck-chest-interface2_1" pos="0.08533 0.0698 0.30233" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="2020_300mm_1" pos="0.08533 0.0698 0.30233" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="back-top__1__1" pos="0.08534 0.0698 0.30233" quat="0.707107 0.707107 -0 -0"/>
+      <geom class="visual" mesh="2020_150mm__1__1" pos="0.08533 0.0698 0.30233" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="handle__1__1" pos="0.08533 0.0698 0.30233" quat="0.707107 0.707107 0 -0"/>
+      <geom class="visual" mesh="front-left-shoulder_1" pos="0.08533 0.0698 0.30233" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="2020_200mm_1" pos="0.08533 0.0698 0.30233" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="left-front-rib-lower_1" pos="0.08533 0.0698 0.30233" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="2020_150mm_1" pos="0.08533 0.0698 0.30234" quat="0.707107 0.707107 0 -0"/>
+      <geom class="visual" mesh="2020_200mm__5__1" pos="0.08533 0.0698 0.30233" quat="0.707107 0.707107 0 -0"/>
+      <geom class="visual" mesh="right-shoulder-motor-adapter_MIR_1" pos="0.08533 0.0698 0.30233" quat="0.707107 0.707107 -0 -0"/>
+      <geom class="visual" mesh="RMD-X10__1_Stator_1" pos="0.08534 0.0698 0.30233" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="right-shoulder-top1_1" pos="0.08534 0.0698 0.30233" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="2020_150mm__4__1" pos="0.08534 0.0698 0.30233" quat="0.707107 0.707107 -0 0"/>
+      <geom class="visual" mesh="rear-left-spine-support_1" pos="0.08534 0.0698 0.30233" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="back-top_1" pos="0.08534 0.0698 0.30233" quat="0.707107 0.707107 0 -0"/>
+      <geom class="visual" mesh="2020_350mm_1" pos="0.08534 0.0698 0.30233" quat="0.707107 0.707107 0 -0"/>
+      <geom class="visual" mesh="head-power-supply-bracket_1" pos="0.08534 0.0698 0.30233" quat="0.707107 0.707107 -0 -0"/>
+      <geom class="visual" mesh="Power_Converter__1__1" pos="0.08534 0.0698 0.30233" quat="0.707107 0.707107 -0 -0"/>
+      <geom class="visual" mesh="battery-monitor-holder_1" pos="0.08534 0.0698 0.30233" quat="0.707107 0.707107 -0 0"/>
+      <geom class="visual" mesh="voltage-meter_1" pos="0.08534 0.0698 0.30233" quat="0.707107 0.707107 -0 0"/>
+      <geom class="visual" mesh="button-holder_1" pos="0.08533 0.0698 0.30233" quat="0.707107 0.707107 -0 0"/>
+      <geom class="visual" mesh="killswitch-spine-interface_1" pos="0.08533 0.0698 0.30233" quat="0.707107 0.707107 0 -0"/>
+      <geom class="visual" mesh="killswitch_1" pos="0.08534 0.0698 0.30234" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="lumbar-strap_1" pos="0.08533 0.0698 0.30233" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="dumWaist_1" pos="0.08533 0.0698 0.30233" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="lumbare_1" pos="0.105 0.05977 0.26337" quat="0.707107 0.707107 -0 0"/>
+      <geom class="visual" mesh="naval__1__1" pos="0.105 0.05977 0.26338" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="back-middle-strap_1" pos="0.08533 0.0698 0.30233" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="2020_100mm__8__1" pos="0.08533 0.0698 0.30233" quat="0.707107 0.707107 0 -0"/>
+      <geom class="visual" mesh="rear-right-shoulder_MIR_1" pos="0.08534 0.0698 0.30233" quat="0.707107 0.707107 -0 -0"/>
+      <geom class="visual" mesh="rear-right-shoulder_1" pos="0.08534 0.0698 0.30233" quat="0.707107 0.707107 0 -0"/>
+      <geom class="visual" mesh="back-bottom-strap-spine_1" pos="0.08534 0.0698 0.30233" quat="0.707107 0.707107 0 -0"/>
+      <geom class="visual" mesh="right-shoulder-under1_1" pos="0.08534 0.0698 0.30233" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="right-rear-shoulder_MIR_1" pos="0.08534 0.0698 0.30233" quat="0.707107 0.707107 -0 -0"/>
+      <geom class="visual" mesh="2020_150mm__5__1" pos="0.08533 0.0698 0.30233" quat="0.707107 0.707107 -0 0"/>
+      <geom class="visual" mesh="front-right-shoulder_1" pos="0.08533 0.0698 0.30233" quat="0.707107 0.707107 -0 -0"/>
+      <geom class="visual" mesh="2020_200mm__4__1" pos="0.08533 0.0698 0.30233" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="right-front-rib-lower_1" pos="0.08533 0.0698 0.30233" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="2020_150mm__2__1" pos="0.08533 0.0698 0.30234" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="2020_200mm__7__1" pos="0.08533 0.0698 0.30233" quat="0.707107 0.707107 -0 0"/>
+      <geom class="visual" mesh="right-shoulder-motor-adapter_1" pos="0.08533 0.0698 0.30233" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="RMD-X10Stator_1" pos="0.08534 0.0698 0.30233" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="right-shoulder-under_1" pos="0.08534 0.0698 0.30233" quat="0.707107 0.707107 -0 -0"/>
+      <geom class="visual" mesh="right-rear-shoulder_1" pos="0.08534 0.0698 0.30233" quat="0.707107 0.707107 0 -0"/>
+      <geom class="visual" mesh="right-shoulder-top_1" pos="0.08534 0.0698 0.30233" quat="0.707107 0.707107 -0 -0"/>
+      <geom class="visual" mesh="2020_150mm__3__1" pos="0.08534 0.0698 0.30233" quat="0.707107 0.707107 -0 -0"/>
+      <geom class="visual" mesh="rear-left-spine-support_MIR_1" pos="0.08534 0.0698 0.30233" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="back-middle-strap__1__1" pos="0.08534 0.0698 0.30233" quat="0.707107 0.707107 -0 -0"/>
+      <geom class="visual" mesh="back-bottom-strap-spine__1__1" pos="0.08534 0.0698 0.30233" quat="0.707107 0.707107 -0 -0"/>
+      <geom class="visual" mesh="left-middle-rib_1" pos="0.08533 0.0698 0.30233" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="2020_200mm__8__1" pos="0.08533 0.0698 0.30233" quat="0.707107 0.707107 -0 0"/>
+      <geom class="visual" mesh="rear-left-rib_1" pos="0.08534 0.0698 0.30233" quat="0.707107 0.707107 0 -0"/>
+      <geom class="visual" mesh="2020_200mm__2__1" pos="0.08533 0.0698 0.30234" quat="0.707107 0.707107 -0 -0"/>
+      <geom class="visual" mesh="left-lower-rib-side_1" pos="0.08533 0.0698 0.30234" quat="0.707107 0.707107 0 -0"/>
+      <geom class="visual" mesh="left-battery-mount_1" pos="0.08534 0.0698 0.30233" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="dumBattery_1" pos="0.08533 0.0698 0.30233" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="base_link" pos="0.09958 0.08937 0.29012" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="battery-frame-top_1" pos="0.09958 0.08937 0.29012" quat="0.707107 0.707107 -0 -0"/>
+      <geom class="visual" mesh="24ah-adapter_1" pos="0.09958 0.08937 0.29013" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="battery-frame-bottom_1" pos="0.09958 0.08937 0.29012" quat="0.707107 0.707107 -0 0"/>
+      <geom class="visual" mesh="power-module-large__2__1" pos="0.09958 0.08937 0.29013" quat="0.707107 0.707107 0 -0"/>
+      <geom class="visual" mesh="power-module-large__1__1" pos="0.09958 0.08937 0.29013" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="power-module-large__4__1" pos="0.09958 0.08937 0.29013" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="power-module-large__6__1" pos="0.09958 0.08937 0.29013" quat="0.707107 0.707107 -0 0"/>
+      <geom class="visual" mesh="power-module-large__9__1" pos="0.09958 0.08937 0.29013" quat="0.707107 0.707107 -0 0"/>
+      <geom class="visual" mesh="power-module-large__3__1" pos="0.09958 0.08937 0.29013" quat="0.707107 0.707107 -0 -0"/>
+      <geom class="visual" mesh="Power_Converter_1" pos="0.09958 0.08937 0.29013" quat="0.707107 0.707107 0 -0"/>
+      <geom class="visual" mesh="Power_Converter__2__1" pos="0.09958 0.08937 0.29013" quat="0.707107 0.707107 0 -0"/>
+      <geom class="visual" mesh="5v-module__1__1" pos="0.09958 0.08937 0.29012" quat="0.707107 0.707107 -0 0"/>
+      <geom class="visual" mesh="5v-module_1" pos="0.09958 0.08937 0.29012" quat="0.707107 0.707107 -0 -0"/>
+      <geom class="visual" mesh="mcp1_1" pos="0.09958 0.08937 0.29012" quat="0.707107 0.707107 0 -0"/>
+      <geom class="visual" mesh="mpu1__1__1" pos="0.09958 0.08937 0.29013" quat="0.707107 0.707107 0 -0"/>
+      <geom class="visual" mesh="esp1_1" pos="0.09958 0.08937 0.29012" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="battery-board-adapter_1" pos="0.09958 0.08937 0.29013" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="power-module-large__5__1" pos="0.09958 0.08937 0.29013" quat="0.707107 0.707107 0 -0"/>
+      <geom class="visual" mesh="power-module-large__7__1" pos="0.09958 0.08937 0.29012" quat="0.707107 0.707107 0 -0"/>
+      <geom class="visual" mesh="power-module-large__8__1" pos="0.09958 0.08937 0.29012" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="power-module-large_1" pos="0.09958 0.08937 0.29013" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="naval-strap_1" pos="0.09958 0.08937 0.29012" quat="0.707107 0.707107 -0 -0"/>
+      <geom class="visual" mesh="naval_1" pos="0.09958 0.08937 0.29012" quat="0.707107 0.707107 -0 0"/>
+      <geom class="visual" mesh="battery__1___1__1" pos="0.09958 0.08937 0.29013" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="2020_200mm__3__1" pos="0.08534 0.0698 0.30234" quat="0.707107 0.707107 -0 -0"/>
+      <geom class="visual" mesh="6band__1__1" pos="0.08534 0.0698 0.30234" quat="0.707107 0.707107 -0 -0"/>
+      <geom class="visual" mesh="right-middle-rib_1" pos="0.08533 0.0698 0.30233" quat="0.707107 0.707107 -0 -0"/>
+      <geom class="visual" mesh="2020_200mm__1__1" pos="0.08534 0.0698 0.30234" quat="0.707107 0.707107 -0 0"/>
+      <geom class="visual" mesh="rear-right-rib_1" pos="0.08534 0.0698 0.30233" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="2020_200mm__9__1" pos="0.08533 0.0698 0.30234" quat="0.707107 0.707107 -0 0"/>
+      <geom class="visual" mesh="right-lower-rib-side_1" pos="0.08533 0.0698 0.30234" quat="0.707107 0.707107 0 -0"/>
+      <geom class="visual" mesh="right-battery-mount_1" pos="0.08534 0.0698 0.30233" quat="0.707107 0.707107 0 -0"/>
+      <geom class="visual" mesh="2020_200mm__6__1" pos="0.08534 0.0698 0.30234" quat="0.707107 0.707107 0 -0"/>
+      <geom class="visual" mesh="6band__2__1" pos="0.08534 0.0698 0.30234" quat="0.707107 0.707107 -0 -0"/>
+      <geom class="visual" mesh="naval-strap__1__1" pos="0.08533 0.0698 0.30233" quat="0.707107 0.707107 0 -0"/>
+      <geom class="visual" mesh="center-bracket2_1" pos="0.05704 -0.28389 0.56868" quat="0.5 0.5 0.5 0.5"/>
+      <geom class="visual" mesh="base-stepper-mount__1__1" pos="0.05704 -0.28389 0.56868" quat="0.5 0.5 0.5 0.5"/>
+      <geom class="visual" mesh="stepper__2__1" pos="0.05704 -0.28389 0.56868" quat="0.5 0.5 0.5 0.5"/>
+      <geom class="visual" mesh="stepper__3__1" pos="0.05704 -0.28389 0.56868" quat="0.5 0.5 0.5 0.5"/>
+      <geom class="visual" mesh="center-bracket_1" pos="0.05704 -0.28389 0.56868" quat="0.5 0.5 0.5 0.5"/>
+      <geom class="visual" mesh="neck-driver-mount_1" pos="0.05704 -0.28389 0.56868" quat="0.5 0.5 0.5 0.5"/>
+      <geom class="visual" mesh="neck-stack-secondary_1" pos="0.05704 -0.28389 0.56868" quat="0.5 0.5 0.5 0.5"/>
+      <geom class="visual" mesh="DRV8825_3D_Printer_Driver_Expansion_1" pos="0.05704 -0.28389 0.56868" quat="0.5 0.5 0.5 0.5"/>
+      <geom class="visual" mesh="DRV8825_3D_Printer_Driver_Expansion__1__1" pos="0.05704 -0.28389 0.56868" quat="0.5 0.5 0.5 0.5"/>
+      <geom class="visual" mesh="DRV8825_3D_Printer_Driver_Expansion__2__1" pos="0.05704 -0.28389 0.56868" quat="0.5 0.5 0.5 0.5"/>
+      <geom class="visual" mesh="DRV8825_3D_Printer_Driver_Expansion__3__1" pos="0.05704 -0.28389 0.56868" quat="0.5 0.5 0.5 0.5"/>
+      <geom class="visual" mesh="DRV8825_3D_Printer_Driver_Expansion__4__1" pos="0.05704 -0.28389 0.56868" quat="0.5 0.5 0.5 0.5"/>
+      <geom class="visual" mesh="DRV8825_3D_Printer_Driver_Expansion__5__1" pos="0.05704 -0.28389 0.56868" quat="0.5 0.5 0.5 0.5"/>
+      <geom class="visual" mesh="esp32_30pin_1" pos="0.05704 -0.28389 0.56868" quat="0.5 0.5 0.5 0.5"/>
+      <geom class="visual" mesh="center-bracket2__1__1" pos="0.05704 -0.28389 0.56868" quat="0.5 0.5 0.5 0.5"/>
+      <geom class="visual" mesh="base-stepper-mount__2__1" pos="0.05704 -0.28389 0.56868" quat="0.5 0.5 0.5 0.5"/>
+      <geom class="visual" mesh="stepper__1__1" pos="0.05704 -0.28389 0.56868" quat="0.5 0.5 0.5 0.5"/>
+      <geom class="visual" mesh="stepper_1" pos="0.05704 -0.28389 0.56868" quat="0.5 0.5 0.5 0.5"/>
+      <geom class="visual" mesh="center-bracket2__2__1" pos="0.05704 -0.28389 0.56868" quat="0.5 0.5 0.5 0.5"/>
+      <geom class="visual" mesh="base-stepper-mount_1" pos="0.05704 -0.28389 0.56868" quat="0.5 0.5 0.5 0.5"/>
+      <geom class="visual" mesh="stepper__5__1" pos="0.05704 -0.28389 0.56868" quat="0.5 0.5 0.5 0.5"/>
+      <geom class="visual" mesh="stepper__4__1" pos="0.05704 -0.28389 0.56868" quat="0.5 0.5 0.5 0.5"/>
+      <geom class="visual" mesh="RMD-X10__1_Rotor_1" pos="0.08534 0.0698 0.30234" quat="0.707107 0.707107 0 -0"/>
+      <geom class="visual" mesh="LH_2020_100mm__9__1" pos="0.0504 0.16458 0.42379" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="LH_shoulder-roll-al-mot_MIR1__1__1" pos="0.05041 0.16458 0.42379" quat="0.707107 0.707107 -0 0"/>
+      <geom class="visual" mesh="LH_shoulder-roll-al-mot_MIR1__2__1" pos="0.0504 0.16458 0.42379" quat="0.707107 0.707107 -0 -0"/>
+      <geom class="visual" mesh="LH_yaw-cap_1" pos="0.0504 0.16458 0.42379" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="LH_yaw-waist-adapter-motor-exal_MIR1_1" pos="0.0504 0.16458 0.42379" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="LH_front-bearing-adapter-shoulder_1" pos="0.0504 0.16458 0.42379" quat="0.707107 0.707107 -0 -0"/>
+      <geom class="visual" mesh="LH_shoulder-ex-al-interface__2__1" pos="0.05041 0.16458 0.42379" quat="0.707107 0.707107 -0 -0"/>
+      <geom class="visual" mesh="RMD-X10Rotot_1" pos="0.08534 0.0698 0.30234" quat="0.707107 0.707107 0 -0"/>
+      <geom class="visual" mesh="RH_2020_100mm__9__1" pos="0.0504 -0.16442 0.42379" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="RH_shoulder-roll-al-mot_MIR1__1__1" pos="0.05041 -0.16442 0.42379" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="RH_shoulder-roll-al-mot_MIR1__2__1" pos="0.0504 -0.16442 0.42379" quat="0.707107 0.707107 -0 -0"/>
+      <geom class="visual" mesh="RH_yaw-cap_1" pos="0.0504 -0.16442 0.4238" quat="0.707107 0.707107 -0 -0"/>
+      <geom class="visual" mesh="RH_yaw-waist-adapter-motor-exal_MIR1_1" pos="0.0504 -0.16442 0.42379" quat="0.707107 0.707107 0 0"/>
+      <geom class="visual" mesh="RH_front-bearing-adapter-shoulder_1" pos="0.0504 -0.16442 0.42379" quat="0.707107 0.707107 -0 0"/>
+      <geom class="visual" mesh="RH_shoulder-ex-al-interface__2__1" pos="0.05041 -0.16442 0.42379" quat="0.707107 0.707107 0 0"/>
+        <site name="imu_torso" pos="0 0 0.30"/>
+        <body name="head_link" pos="0 0 0.59">
+          <inertial pos="0 0 0" mass="3.0" diaginertia="0.012 0.012 0.010"/>
+          <geom class="col" type="sphere" size="0.12"/>
+          <geom class="visual" mesh="5mm-ujoint-base__2__1" pos="0.05704 -0.28389 -0.02132" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="u-joint-center__1__1" pos="0.05704 -0.28389 -0.02132" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="8mm-ujoint-base__4__1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="leadscrew__5__1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="screw-reciever__4__1" pos="0.05704 -0.28389 -0.02132" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="newsheath__1__1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="8mm-ujoint-base__7__1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="top-stewart-lead-screw-u-joint-fixture__1__1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="u-joint-center__11__1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="10mm-ujoint-base__4__1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="5mm-ujoint-base__5__1" pos="0.05704 -0.28389 -0.02132" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="u-joint-center__6__1" pos="0.05704 -0.28389 -0.02132" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="8mm-ujoint-base__1__1" pos="0.05704 -0.28389 -0.02132" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="leadscrew__4__1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="screw-reciever_1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="newsheath__4__1" pos="0.05704 -0.28389 -0.02132" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="8mm-ujoint-base__8__1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="top-stewart-lead-screw-u-joint-fixture_1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="u-joint-center__8__1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="10mm-ujoint-base__3__1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="new-neck_1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="base-cover_1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="usbhybrid_1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="usbhybrid_2" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="m4-bolt-head_20" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="m4-bolt-head_22" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="m4-bolt-head_21" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="m4-bolt-head_23" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="neck-back_1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="rear-base_1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="temple2_1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="rear-antenna-mount_1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="m4-bolt-head_19" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="inner-antenna-holder_1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="20mm_antenna_3" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="20mm_antenna_2" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="ultrasonic_1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="m4-bolt-head_10" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="m4-bolt-head_12" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="ultrasonic_2" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="m4-bolt-head_13" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="m4-bolt-head_15" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="m4-bolt-head_4" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="m4-bolt-head_8" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="m4-bolt-head_9" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="m4-bolt-head_2" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="front-plate_1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="Intel_RealSense_D455_CAD_external_1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="realsense_2_1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="realsense-bracket_1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="GPIO_Rail_AGX_1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="radiosheath_1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="20mm_antenna_6" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="20mm_antenna_5" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="20mm_antenna_1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="20mm_antenna_4" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="00_top_lvl_p3737_01142022_1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="245-82972-0000-000_asm_07192018_B_1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="cap_1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="m4-bolt-head_14" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="m4-bolt-head_16" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="m4-bolt-head_17" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="m4-bolt-head_18" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="m4-bolt-head_7" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="m4-bolt-head_11" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="m4-bolt-head_6" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="m4-bolt-head_5" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="mouth2_1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="m4-bolt-head_1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="m4-bolt-head_3" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="5mm-ujoint-base_1" pos="0.05704 -0.28389 -0.02132" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="u-joint-center__2__1" pos="0.05704 -0.28389 -0.02132" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="8mm-ujoint-base__6__1" pos="0.05704 -0.28389 -0.02132" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="leadscrew_1" pos="0.05704 -0.28389 -0.02132" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="screw-reciever__2__1" pos="0.05704 -0.28389 -0.02132" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="newsheath__5__1" pos="0.05704 -0.28389 -0.02132" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="8mm-ujoint-base__10__1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="top-stewart-lead-screw-u-joint-fixture__5__1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="u-joint-center__9__1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="10mm-ujoint-base__1__1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="5mm-ujoint-base__1__1" pos="0.05704 -0.28389 -0.02132" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="u-joint-center__3__1" pos="0.05704 -0.28389 -0.02132" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="8mm-ujoint-base__5__1" pos="0.05704 -0.28389 -0.02132" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="leadscrew__1__1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="screw-reciever__1__1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="newsheath__3__1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="8mm-ujoint-base__9__1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="top-stewart-lead-screw-u-joint-fixture__2__1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="u-joint-center__7__1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="10mm-ujoint-base__2__1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="5mm-ujoint-base__4__1" pos="0.05704 -0.28389 -0.02132" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="u-joint-center__5__1" pos="0.05704 -0.28389 -0.02132" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="8mm-ujoint-base__2__1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="leadscrew__2__1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="screw-reciever__5__1" pos="0.05704 -0.28389 -0.02132" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="newsheath__2__1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="8mm-ujoint-base__11__1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="top-stewart-lead-screw-u-joint-fixture__3__1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="u-joint-center__10__1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="10mm-ujoint-base__5__1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="5mm-ujoint-base__3__1" pos="0.05704 -0.28389 -0.02132" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="u-joint-center__4__1" pos="0.05704 -0.28389 -0.02132" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="8mm-ujoint-base__3__1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="leadscrew__3__1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="screw-reciever__3__1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="newsheath_1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="8mm-ujoint-base_1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="top-stewart-lead-screw-u-joint-fixture__4__1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="u-joint-center_1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <geom class="visual" mesh="10mm-ujoint-base_1" pos="0.05704 -0.28389 -0.02133" quat="0.5 0.5 0.5 0.5"/>
+          <site name="imu_head" pos="0 0 0"/>
+          <camera name="head_cam" pos="0.12 0 0.05" xyaxes="0 -1 0 0 0 1" fovy="70"/>
+        </body>
+
+        <body name="left_shoulder_pitch_link" pos="0 0.1750 0.42">
+          <inertial pos="0 0 0" mass="0.7" diaginertia="0.0008 0.0008 0.0008"/>
+          <joint name="left_shoulder_pitch_joint" class="arm" axis="0 1 0" range="-3.0 1.8"/>
+          <body name="left_shoulder_roll_link" pos="0 0 0">
+            <inertial pos="0 0 0" mass="0.7" diaginertia="0.0008 0.0008 0.0008"/>
+            <joint name="left_shoulder_roll_joint" class="arm" axis="1 0 0" range="-0.4 1.8"/>
+            <body name="left_upper_arm_link" pos="0 0 0">
+              <inertial pos="0 0 -0.100" mass="1.8" diaginertia="0.006 0.006 0.002"/>
+              <joint name="left_shoulder_yaw_joint" class="arm" axis="0 0 1" range="-1.6 1.6"/>
+              <geom class="col" type="capsule" fromto="0 0 -0.02 0 0 -0.200" size="0.045"/>
+              <geom class="visual" mesh="LH_RMD-X8-Pro_MIR8_MIR1__1__1" pos="0.0504 -0.01042 0.00379" quat="0.707107 0.707107 0 0"/>
+              <geom class="visual" mesh="LH_shoulder-motor-bicep-rotor-bracket_1" pos="0.0504 -0.01042 0.00379" quat="0.707107 0.707107 0 0"/>
+              <geom class="visual" mesh="LH_bicep-rear-motor-adapter_1" pos="0.05041 -0.01042 0.0038" quat="0.707107 0.707107 0 -0"/>
+              <geom class="visual" mesh="LH_bicep-shoulder-bracket-exal__1__1" pos="0.05041 -0.01042 0.0038" quat="0.707107 0.707107 0 0"/>
+              <geom class="visual" mesh="LH_2020_100mm__8___1__1" pos="0.0504 -0.01042 0.0038" quat="0.707107 0.707107 0 0"/>
+              <geom class="visual" mesh="LH_yaw-waist-adapter-motor-exal_MIR1__5__1" pos="0.0504 -0.01042 0.0038" quat="0.707107 0.707107 0 0"/>
+              <geom class="visual" mesh="LH_shoulder-ex-al-interface__1__1" pos="0.0504 -0.01042 0.0038" quat="0.707107 0.707107 -0 -0"/>
+              <geom class="visual" mesh="LH_bicep-shoulder-bracket-exal_1" pos="0.0504 -0.01042 0.0038" quat="0.707107 0.707107 0 0"/>
+              <geom class="visual" mesh="LH_shoulder-front_1" pos="0.0504 -0.01042 0.00379" quat="0.707107 0.707107 0 -0"/>
+              <geom class="visual" mesh="LH_bicep-shoulder-bracket-exal__3__1" pos="0.0504 -0.01042 0.0038" quat="0.707107 0.707107 0 0"/>
+              <geom class="visual" mesh="LH_shoulder-cap_1" pos="0.0504 -0.01042 0.00379" quat="0.707107 0.707107 -0 0"/>
+              <geom class="visual" mesh="LH_shoulder-front-bearing-adapter_1" pos="0.0504 -0.01042 0.00379" quat="0.707107 0.707107 0 0"/>
+              <geom class="visual" mesh="LH_skateboard-bearing__7__1" pos="0.0504 -0.01042 0.00379" quat="0.707107 0.707107 0 0"/>
+              <geom class="visual" mesh="LH_multiplex-stack-flat_1" pos="0.0504 -0.01042 0.0038" quat="0.707107 0.707107 -0 0"/>
+              <geom class="visual" mesh="LH_bicep-shoulder-bracket-exal__2__1" pos="0.05041 -0.01042 0.0038" quat="0.707107 0.707107 0 0"/>
+              <geom class="visual" mesh="LH_RMD-X8-Pro_MIR8_MIR1__3__1" pos="0.05041 -0.01042 0.0038" quat="0.707107 0.707107 0 -0"/>
+              <geom class="visual" mesh="LH_bicep-rotational-cuff-second-motor-bracket_1" pos="0.0504 -0.01042 0.0038" quat="0.707107 0.707107 0 0"/>
+              <geom class="visual" mesh="LH_arm-cuff-bicep-bracket_1" pos="0.0504 -0.01042 0.0038" quat="0.707107 0.707107 -0 -0"/>
+              <body name="left_forearm_link" pos="0 0 -0.200">
+                <inertial pos="0 0 -0.100" mass="1.2" diaginertia="0.004 0.004 0.0012"/>
+                <joint name="left_elbow_joint" class="arm" axis="0 1 0" range="0 2.5"/>
+                <geom class="col" type="capsule" fromto="0 0 -0.02 0 0 -0.200" size="0.035"/>
+                <geom class="visual" mesh="LH_RMD-X8-Pro_MIR8_MIR1__2__1" pos="0.05041 -0.01042 0.2038" quat="0.707107 0.707107 0 -0"/>
+                <geom class="visual" mesh="LH_elbow-hangar_1" pos="0.0504 -0.01042 0.2038" quat="0.707107 0.707107 -0 0"/>
+                <geom class="visual" mesh="LH_6mm-bearing__1__1" pos="0.0504 -0.01042 0.2038" quat="0.707107 0.707107 0 0"/>
+                <geom class="visual" mesh="LH_6mm-bearing__2__1" pos="0.0504 -0.01042 0.2038" quat="0.707107 0.707107 0 0"/>
+                <geom class="visual" mesh="LH_elbow-bridge-rear__1__1" pos="0.0504 -0.01042 0.20379" quat="0.707107 0.707107 0 -0"/>
+                <geom class="visual" mesh="LH_elbow-hangar1_1" pos="0.0504 -0.01042 0.2038" quat="0.707107 0.707107 -0 0"/>
+                <geom class="visual" mesh="LH_6mm-bearing__5__1" pos="0.0504 -0.01042 0.2038" quat="0.707107 0.707107 0 0"/>
+                <geom class="visual" mesh="LH_6mm-bearing__6__1" pos="0.0504 -0.01042 0.2038" quat="0.707107 0.707107 0 0"/>
+                <geom class="visual" mesh="LH_power-mount-arm_1" pos="0.05041 -0.01042 0.2038" quat="0.707107 0.707107 0 0"/>
+                <geom class="visual" mesh="LH_fan-mount_1" pos="0.05041 -0.01042 0.2038" quat="0.707107 0.707107 -0 -0"/>
+                <geom class="visual" mesh="LH_elbow-rear-hanger__1__1" pos="0.0504 -0.01042 0.2038" quat="0.707107 0.707107 -0 -0"/>
+                <geom class="visual" mesh="LH_elbow-rear-hanger_1" pos="0.05041 -0.01042 0.2038" quat="0.707107 0.707107 0 -0"/>
+                <geom class="visual" mesh="LH_bicep-motor-mate_1" pos="0.0504 -0.01042 0.2038" quat="0.707107 0.707107 0 -0"/>
+                <geom class="visual" mesh="LH_6mm-bearing_1" pos="0.0504 -0.01042 0.2038" quat="0.707107 0.707107 0 0"/>
+                <geom class="visual" mesh="LH_bicep_1" pos="0.0504 -0.01042 0.2038" quat="0.707107 0.707107 -0 -0"/>
+                <geom class="visual" mesh="LH_6mm-bearing__9__1" pos="0.0504 -0.01042 0.2038" quat="0.707107 0.707107 0 0"/>
+                <geom class="visual" mesh="LH_straight-tendon_1" pos="0.0504 -0.01042 0.2038" quat="0.707107 0.707107 0 -0"/>
+                <geom class="visual" mesh="LH_6mm-bearing__7__1" pos="0.05041 -0.01042 0.20379" quat="0.707107 0.707107 0 0"/>
+                <geom class="visual" mesh="LH_6mm-bearing__4__1" pos="0.05041 -0.01042 0.2038" quat="0.707107 0.707107 0 0"/>
+                <geom class="visual" mesh="LH_forearm-elbow-motor-bracket-inner2_1" pos="0.05041 -0.01042 0.2038" quat="0.707107 0.707107 -0 -0"/>
+                <geom class="visual" mesh="LH_6mm-bearing__3__1" pos="0.0504 -0.01042 0.2038" quat="0.707107 0.707107 0 0"/>
+                <geom class="visual" mesh="LH_elbow-bridge-rear_1" pos="0.0504 -0.01042 0.20379" quat="0.707107 0.707107 -0 0"/>
+                <geom class="visual" mesh="LH_second-forearm-motor-strap_1" pos="0.0504 -0.01042 0.2038" quat="0.707107 0.707107 -0 -0"/>
+                <geom class="visual" mesh="LH_RMD-X8-Pro_MIR8_MIR1__4__1" pos="0.0504 -0.01042 0.2038" quat="0.707107 0.707107 0 0"/>
+                <geom class="visual" mesh="LH_fore-arm-bicep-motor-attatch_1" pos="0.0504 -0.01042 0.2038" quat="0.707107 0.707107 0 0"/>
+                <geom class="visual" mesh="LH_forearm-elbow-motor-bracket-inner_1" pos="0.05041 -0.01042 0.2038" quat="0.707107 0.707107 -0 -0"/>
+                <geom class="visual" mesh="LH_6mm-bearing__8__1" pos="0.0504 -0.01042 0.2038" quat="0.707107 0.707107 0 0"/>
+                <body name="left_hand_link" pos="0 0 -0.200">
+                  <inertial pos="0 0 -0.04" mass="0.45" diaginertia="0.0004 0.0004 0.0004"/>
+                  <joint name="left_wrist_roll_joint" class="arm" axis="0 0 1" range="-1.6 1.6"/>
+                  <geom class="col" type="box" pos="0 0 -0.05" size="0.03 0.05 0.06"/>
+                  <geom class="visual" mesh="LH_shoulder-ex-al-interface_1" pos="0.0504 -0.01042 0.4038" quat="0.707107 0.707107 -0 -0"/>
+                  <geom class="visual" mesh="LH_shoulder-roll-al-mot_MIR1__3__1" pos="0.0504 -0.01042 0.4038" quat="0.707107 0.707107 -0 -0"/>
+                  <geom class="visual" mesh="LH_shoulder-roll-al-mot_MIR1_1" pos="0.0504 -0.01042 0.4038" quat="0.707107 0.707107 -0 -0"/>
+                  <geom class="visual" mesh="LH_2020_100mm__10__1" pos="0.0504 -0.01042 0.4038" quat="0.707107 0.707107 -0 0"/>
+                  <geom class="visual" mesh="LH_top-bracket-servo-strap_1" pos="0.0504 -0.01042 0.4038" quat="0.707107 0.707107 0 0"/>
+                  <geom class="visual" mesh="LH_MG995_1" pos="0.0504 -0.01042 0.4038" quat="0.707107 0.707107 0 0"/>
+                  <geom class="visual" mesh="LH_MG995__4__1" pos="0.05041 -0.01042 0.4038" quat="0.707107 0.707107 0 -0"/>
+                  <geom class="visual" mesh="LH_MG995__3__1" pos="0.05041 -0.01042 0.4038" quat="0.707107 0.707107 -0 -0"/>
+                  <geom class="visual" mesh="LH_MG995__5__1" pos="0.0504 -0.01042 0.4038" quat="0.707107 0.707107 -0 0"/>
+                  <geom class="visual" mesh="LH_2020_100mm__11__1" pos="0.0504 -0.01042 0.4038" quat="0.707107 0.707107 -0 0"/>
+                  <geom class="visual" mesh="LH_top-bracket-servo-strap__1__1" pos="0.0504 -0.01042 0.4038" quat="0.707107 0.707107 0 0"/>
+                  <geom class="visual" mesh="LH_MG995__2__1" pos="0.0504 -0.01042 0.4038" quat="0.707107 0.707107 0 0"/>
+                  <geom class="visual" mesh="LH_MG995__6__1" pos="0.05041 -0.01042 0.4038" quat="0.707107 0.707107 -0 -0"/>
+                  <geom class="visual" mesh="LH_MG995__1__1" pos="0.05041 -0.01042 0.4038" quat="0.707107 0.707107 0 -0"/>
+                  <geom class="visual" mesh="LH_MG995__7__1" pos="0.0504 -0.01042 0.4038" quat="0.707107 0.707107 -0 -0"/>
+                  <site name="left_palm" pos="0 0 -0.10"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+        <body name="right_shoulder_pitch_link" pos="0 -0.1750 0.42">
+          <inertial pos="0 0 0" mass="0.7" diaginertia="0.0008 0.0008 0.0008"/>
+          <joint name="right_shoulder_pitch_joint" class="arm" axis="0 1 0" range="-3.0 1.8"/>
+          <body name="right_shoulder_roll_link" pos="0 0 0">
+            <inertial pos="0 0 0" mass="0.7" diaginertia="0.0008 0.0008 0.0008"/>
+            <joint name="right_shoulder_roll_joint" class="arm" axis="1 0 0" range="-1.8 0.4"/>
+            <body name="right_upper_arm_link" pos="0 0 0">
+              <inertial pos="0 0 -0.100" mass="1.8" diaginertia="0.006 0.006 0.002"/>
+              <joint name="right_shoulder_yaw_joint" class="arm" axis="0 0 1" range="-1.6 1.6"/>
+              <geom class="col" type="capsule" fromto="0 0 -0.02 0 0 -0.200" size="0.045"/>
+              <geom class="visual" mesh="RH_RMD-X8-Pro_MIR8_MIR1__1__1" pos="0.0504 0.01058 0.00379" quat="0.707107 0.707107 -0 -0"/>
+              <geom class="visual" mesh="RH_shoulder-motor-bicep-rotor-bracket_1" pos="0.0504 0.01058 0.00379" quat="0.707107 0.707107 0 0"/>
+              <geom class="visual" mesh="RH_bicep-rear-motor-adapter_1" pos="0.05041 0.01058 0.0038" quat="0.707107 0.707107 0 -0"/>
+              <geom class="visual" mesh="RH_bicep-shoulder-bracket-exal__1__1" pos="0.05041 0.01058 0.0038" quat="0.707107 0.707107 0 0"/>
+              <geom class="visual" mesh="RH_2020_100mm__8___1__1" pos="0.0504 0.01058 0.0038" quat="0.707107 0.707107 0 0"/>
+              <geom class="visual" mesh="RH_yaw-waist-adapter-motor-exal_MIR1__5__1" pos="0.0504 0.01058 0.0038" quat="0.707107 0.707107 0 0"/>
+              <geom class="visual" mesh="RH_shoulder-ex-al-interface__1__1" pos="0.0504 0.01058 0.0038" quat="0.707107 0.707107 -0 -0"/>
+              <geom class="visual" mesh="RH_bicep-shoulder-bracket-exal_1" pos="0.0504 0.01058 0.0038" quat="0.707107 0.707107 0 0"/>
+              <geom class="visual" mesh="RH_shoulder-front_1" pos="0.0504 0.01058 0.00379" quat="0.707107 0.707107 0 -0"/>
+              <geom class="visual" mesh="RH_bicep-shoulder-bracket-exal__3__1" pos="0.0504 0.01058 0.0038" quat="0.707107 0.707107 0 0"/>
+              <geom class="visual" mesh="RH_shoulder-cap_1" pos="0.0504 0.01058 0.0038" quat="0.707107 0.707107 -0 -0"/>
+              <geom class="visual" mesh="RH_shoulder-front-bearing-adapter_1" pos="0.0504 0.01058 0.00379" quat="0.707107 0.707107 -0 0"/>
+              <geom class="visual" mesh="RH_skateboard-bearing__7__1" pos="0.0504 0.01058 0.00379" quat="0.707107 0.707107 0 0"/>
+              <geom class="visual" mesh="RH_multiplex-stack-flat_1" pos="0.0504 0.01058 0.0038" quat="0.707107 0.707107 0 0"/>
+              <geom class="visual" mesh="RH_bicep-shoulder-bracket-exal__2__1" pos="0.05041 0.01058 0.0038" quat="0.707107 0.707107 0 0"/>
+              <geom class="visual" mesh="RH_RMD-X8-Pro_MIR8_MIR1__3__1" pos="0.05041 0.01058 0.0038" quat="0.707107 0.707107 -0 -0"/>
+              <geom class="visual" mesh="RH_bicep-rotational-cuff-second-motor-bracket_1" pos="0.0504 0.01058 0.0038" quat="0.707107 0.707107 -0 -0"/>
+              <geom class="visual" mesh="RH_arm-cuff-bicep-bracket_1" pos="0.0504 0.01058 0.0038" quat="0.707107 0.707107 -0 -0"/>
+              <body name="right_forearm_link" pos="0 0 -0.200">
+                <inertial pos="0 0 -0.100" mass="1.2" diaginertia="0.004 0.004 0.0012"/>
+                <joint name="right_elbow_joint" class="arm" axis="0 1 0" range="0 2.5"/>
+                <geom class="col" type="capsule" fromto="0 0 -0.02 0 0 -0.200" size="0.035"/>
+                <geom class="visual" mesh="RH_RMD-X8-Pro_MIR8_MIR1__2__1" pos="0.0504 0.01058 0.2038" quat="0.707107 0.707107 0 0"/>
+                <geom class="visual" mesh="RH_elbow-hangar_1" pos="0.0504 0.01058 0.2038" quat="0.707107 0.707107 -0 -0"/>
+                <geom class="visual" mesh="RH_6mm-bearing__1__1" pos="0.0504 0.01058 0.2038" quat="0.707107 0.707107 0 0"/>
+                <geom class="visual" mesh="RH_6mm-bearing__2__1" pos="0.0504 0.01058 0.2038" quat="0.707107 0.707107 0 0"/>
+                <geom class="visual" mesh="RH_elbow-bridge-rear__1__1" pos="0.0504 0.01058 0.20379" quat="0.707107 0.707107 0 -0"/>
+                <geom class="visual" mesh="RH_elbow-hangar1_1" pos="0.0504 0.01058 0.2038" quat="0.707107 0.707107 0 -0"/>
+                <geom class="visual" mesh="RH_6mm-bearing__5__1" pos="0.0504 0.01058 0.2038" quat="0.707107 0.707107 0 0"/>
+                <geom class="visual" mesh="RH_6mm-bearing__6__1" pos="0.0504 0.01058 0.2038" quat="0.707107 0.707107 0 0"/>
+                <geom class="visual" mesh="RH_power-mount-arm_1" pos="0.05041 0.01058 0.2038" quat="0.707107 0.707107 -0 0"/>
+                <geom class="visual" mesh="RH_fan-mount_1" pos="0.05041 0.01058 0.2038" quat="0.707107 0.707107 0 0"/>
+                <geom class="visual" mesh="RH_elbow-rear-hanger__1__1" pos="0.0504 0.01058 0.2038" quat="0.707107 0.707107 0 0"/>
+                <geom class="visual" mesh="RH_elbow-rear-hanger_1" pos="0.0504 0.01058 0.2038" quat="0.707107 0.707107 0 0"/>
+                <geom class="visual" mesh="RH_bicep-motor-mate_1" pos="0.0504 0.01058 0.2038" quat="0.707107 0.707107 -0 0"/>
+                <geom class="visual" mesh="RH_6mm-bearing_1" pos="0.0504 0.01058 0.2038" quat="0.707107 0.707107 0 0"/>
+                <geom class="visual" mesh="RH_bicep_1" pos="0.0504 0.01058 0.2038" quat="0.707107 0.707107 -0 -0"/>
+                <geom class="visual" mesh="RH_6mm-bearing__9__1" pos="0.0504 0.01058 0.2038" quat="0.707107 0.707107 0 0"/>
+                <geom class="visual" mesh="RH_straight-tendon_1" pos="0.0504 0.01058 0.2038" quat="0.707107 0.707107 0 0"/>
+                <geom class="visual" mesh="RH_6mm-bearing__7__1" pos="0.05041 0.01058 0.20379" quat="0.707107 0.707107 0 0"/>
+                <geom class="visual" mesh="RH_6mm-bearing__4__1" pos="0.05041 0.01058 0.2038" quat="0.707107 0.707107 0 0"/>
+                <geom class="visual" mesh="RH_forearm-elbow-motor-bracket-inner2_1" pos="0.05041 0.01058 0.2038" quat="0.707107 0.707107 0 -0"/>
+                <geom class="visual" mesh="RH_6mm-bearing__3__1" pos="0.0504 0.01058 0.2038" quat="0.707107 0.707107 0 0"/>
+                <geom class="visual" mesh="RH_elbow-bridge-rear_1" pos="0.05041 0.01058 0.20379" quat="0.707107 0.707107 0 -0"/>
+                <geom class="visual" mesh="RH_second-forearm-motor-strap_1" pos="0.0504 0.01058 0.2038" quat="0.707107 0.707107 0 0"/>
+                <geom class="visual" mesh="RH_RMD-X8-Pro_MIR8_MIR1__4__1" pos="0.0504 0.01058 0.2038" quat="0.707107 0.707107 -0 0"/>
+                <geom class="visual" mesh="RH_fore-arm-bicep-motor-attatch_1" pos="0.0504 0.01058 0.2038" quat="0.707107 0.707107 0 0"/>
+                <geom class="visual" mesh="RH_forearm-elbow-motor-bracket-inner_1" pos="0.05041 0.01058 0.2038" quat="0.707107 0.707107 -0 -0"/>
+                <geom class="visual" mesh="RH_6mm-bearing__8__1" pos="0.0504 0.01058 0.2038" quat="0.707107 0.707107 0 0"/>
+                <body name="right_hand_link" pos="0 0 -0.200">
+                  <inertial pos="0 0 -0.04" mass="0.45" diaginertia="0.0004 0.0004 0.0004"/>
+                  <joint name="right_wrist_roll_joint" class="arm" axis="0 0 1" range="-1.6 1.6"/>
+                  <geom class="col" type="box" pos="0 0 -0.05" size="0.03 0.05 0.06"/>
+                  <geom class="visual" mesh="RH_shoulder-ex-al-interface_1" pos="0.0504 0.01058 0.4038" quat="0.707107 0.707107 -0 0"/>
+                  <geom class="visual" mesh="RH_shoulder-roll-al-mot_MIR1__3__1" pos="0.0504 0.01058 0.4038" quat="0.707107 0.707107 0 0"/>
+                  <geom class="visual" mesh="RH_shoulder-roll-al-mot_MIR1_1" pos="0.0504 0.01058 0.4038" quat="0.707107 0.707107 0 0"/>
+                  <geom class="visual" mesh="RH_2020_100mm__10__1" pos="0.0504 0.01058 0.4038" quat="0.707107 0.707107 0 -0"/>
+                  <geom class="visual" mesh="RH_top-bracket-servo-strap_1" pos="0.0504 0.01058 0.4038" quat="0.707107 0.707107 0 0"/>
+                  <geom class="visual" mesh="RH_MG995_1" pos="0.0504 0.01058 0.4038" quat="0.707107 0.707107 0 0"/>
+                  <geom class="visual" mesh="RH_MG995__4__1" pos="0.05041 0.01058 0.4038" quat="0.707107 0.707107 -0 0"/>
+                  <geom class="visual" mesh="RH_MG995__3__1" pos="0.05041 0.01058 0.4038" quat="0.707107 0.707107 0 0"/>
+                  <geom class="visual" mesh="RH_MG995__5__1" pos="0.0504 0.01058 0.4038" quat="0.707107 0.707107 0 -0"/>
+                  <geom class="visual" mesh="RH_2020_100mm__11__1" pos="0.0504 0.01058 0.4038" quat="0.707107 0.707107 0 -0"/>
+                  <geom class="visual" mesh="RH_top-bracket-servo-strap__1__1" pos="0.05041 0.01058 0.4038" quat="0.707107 0.707107 0 -0"/>
+                  <geom class="visual" mesh="RH_MG995__2__1" pos="0.0504 0.01058 0.4038" quat="0.707107 0.707107 0 -0"/>
+                  <geom class="visual" mesh="RH_MG995__6__1" pos="0.05041 0.01058 0.4038" quat="0.707107 0.707107 0 -0"/>
+                  <geom class="visual" mesh="RH_MG995__1__1" pos="0.05041 0.01058 0.4038" quat="0.707107 0.707107 0 0"/>
+                  <geom class="visual" mesh="RH_MG995__7__1" pos="0.0504 0.01058 0.4038" quat="0.707107 0.707107 0 0"/>
+                  <site name="right_palm" pos="0 0 -0.10"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position name="left_hip_pitch_joint" joint="left_hip_pitch_joint" class="leg"/>
+    <position name="left_hip_roll_joint" joint="left_hip_roll_joint" class="leg"/>
+    <position name="left_hip_yaw_joint" joint="left_hip_yaw_joint" class="leg"/>
+    <position name="left_knee_joint" joint="left_knee_joint" class="leg"/>
+    <position name="left_ankle_pitch_joint" joint="left_ankle_pitch_joint" class="ankle"/>
+    <position name="left_ankle_roll_joint" joint="left_ankle_roll_joint" class="ankle"/>
+    <position name="right_hip_pitch_joint" joint="right_hip_pitch_joint" class="leg"/>
+    <position name="right_hip_roll_joint" joint="right_hip_roll_joint" class="leg"/>
+    <position name="right_hip_yaw_joint" joint="right_hip_yaw_joint" class="leg"/>
+    <position name="right_knee_joint" joint="right_knee_joint" class="leg"/>
+    <position name="right_ankle_pitch_joint" joint="right_ankle_pitch_joint" class="ankle"/>
+    <position name="right_ankle_roll_joint" joint="right_ankle_roll_joint" class="ankle"/>
+    <position name="waist_yaw_joint" joint="waist_yaw_joint" class="waist"/>
+    <position name="left_shoulder_pitch_joint" joint="left_shoulder_pitch_joint" class="arm"/>
+    <position name="left_shoulder_roll_joint" joint="left_shoulder_roll_joint" class="arm"/>
+    <position name="left_shoulder_yaw_joint" joint="left_shoulder_yaw_joint" class="arm"/>
+    <position name="left_elbow_joint" joint="left_elbow_joint" class="arm"/>
+    <position name="left_wrist_roll_joint" joint="left_wrist_roll_joint" class="arm"/>
+    <position name="right_shoulder_pitch_joint" joint="right_shoulder_pitch_joint" class="arm"/>
+    <position name="right_shoulder_roll_joint" joint="right_shoulder_roll_joint" class="arm"/>
+    <position name="right_shoulder_yaw_joint" joint="right_shoulder_yaw_joint" class="arm"/>
+    <position name="right_elbow_joint" joint="right_elbow_joint" class="arm"/>
+    <position name="right_wrist_roll_joint" joint="right_wrist_roll_joint" class="arm"/>
+  </actuator>
+
+  <sensor>
+    <framequat   name="imu_pelvis_quat" objtype="site" objname="imu_pelvis"/>
+    <gyro        name="imu_pelvis_gyro" site="imu_pelvis" noise="5e-4" cutoff="35"/>
+    <accelerometer name="imu_pelvis_acc" site="imu_pelvis" noise="1e-2" cutoff="157"/>
+    <velocimeter name="imu_pelvis_vel"  site="imu_pelvis"/>
+    <framepos    name="base_pos" objtype="site" objname="imu_pelvis"/>
+    <gyro name="imu_torso_gyro" site="imu_torso" noise="5e-4" cutoff="35"/>
+    <accelerometer name="imu_torso_acc" site="imu_torso" noise="1e-2" cutoff="157"/>
+    <gyro name="imu_head_gyro" site="imu_head" noise="5e-4" cutoff="35"/>
+    <accelerometer name="imu_head_acc" site="imu_head" noise="1e-2" cutoff="157"/>
+    <gyro name="imu_left_foot_gyro" site="imu_left_foot" noise="5e-4" cutoff="35"/>
+    <accelerometer name="imu_left_foot_acc" site="imu_left_foot" noise="1e-2" cutoff="157"/>
+    <gyro name="imu_right_foot_gyro" site="imu_right_foot" noise="5e-4" cutoff="35"/>
+    <accelerometer name="imu_right_foot_acc" site="imu_right_foot" noise="1e-2" cutoff="157"/>
+    <jointpos name="left_hip_pitch_joint_pos" joint="left_hip_pitch_joint"/>
+    <jointvel name="left_hip_pitch_joint_vel" joint="left_hip_pitch_joint"/>
+    <jointpos name="left_hip_roll_joint_pos" joint="left_hip_roll_joint"/>
+    <jointvel name="left_hip_roll_joint_vel" joint="left_hip_roll_joint"/>
+    <jointpos name="left_hip_yaw_joint_pos" joint="left_hip_yaw_joint"/>
+    <jointvel name="left_hip_yaw_joint_vel" joint="left_hip_yaw_joint"/>
+    <jointpos name="left_knee_joint_pos" joint="left_knee_joint"/>
+    <jointvel name="left_knee_joint_vel" joint="left_knee_joint"/>
+    <jointpos name="left_ankle_pitch_joint_pos" joint="left_ankle_pitch_joint"/>
+    <jointvel name="left_ankle_pitch_joint_vel" joint="left_ankle_pitch_joint"/>
+    <jointpos name="left_ankle_roll_joint_pos" joint="left_ankle_roll_joint"/>
+    <jointvel name="left_ankle_roll_joint_vel" joint="left_ankle_roll_joint"/>
+    <jointpos name="right_hip_pitch_joint_pos" joint="right_hip_pitch_joint"/>
+    <jointvel name="right_hip_pitch_joint_vel" joint="right_hip_pitch_joint"/>
+    <jointpos name="right_hip_roll_joint_pos" joint="right_hip_roll_joint"/>
+    <jointvel name="right_hip_roll_joint_vel" joint="right_hip_roll_joint"/>
+    <jointpos name="right_hip_yaw_joint_pos" joint="right_hip_yaw_joint"/>
+    <jointvel name="right_hip_yaw_joint_vel" joint="right_hip_yaw_joint"/>
+    <jointpos name="right_knee_joint_pos" joint="right_knee_joint"/>
+    <jointvel name="right_knee_joint_vel" joint="right_knee_joint"/>
+    <jointpos name="right_ankle_pitch_joint_pos" joint="right_ankle_pitch_joint"/>
+    <jointvel name="right_ankle_pitch_joint_vel" joint="right_ankle_pitch_joint"/>
+    <jointpos name="right_ankle_roll_joint_pos" joint="right_ankle_roll_joint"/>
+    <jointvel name="right_ankle_roll_joint_vel" joint="right_ankle_roll_joint"/>
+    <jointpos name="waist_yaw_joint_pos" joint="waist_yaw_joint"/>
+    <jointvel name="waist_yaw_joint_vel" joint="waist_yaw_joint"/>
+    <jointpos name="left_shoulder_pitch_joint_pos" joint="left_shoulder_pitch_joint"/>
+    <jointvel name="left_shoulder_pitch_joint_vel" joint="left_shoulder_pitch_joint"/>
+    <jointpos name="left_shoulder_roll_joint_pos" joint="left_shoulder_roll_joint"/>
+    <jointvel name="left_shoulder_roll_joint_vel" joint="left_shoulder_roll_joint"/>
+    <jointpos name="left_shoulder_yaw_joint_pos" joint="left_shoulder_yaw_joint"/>
+    <jointvel name="left_shoulder_yaw_joint_vel" joint="left_shoulder_yaw_joint"/>
+    <jointpos name="left_elbow_joint_pos" joint="left_elbow_joint"/>
+    <jointvel name="left_elbow_joint_vel" joint="left_elbow_joint"/>
+    <jointpos name="left_wrist_roll_joint_pos" joint="left_wrist_roll_joint"/>
+    <jointvel name="left_wrist_roll_joint_vel" joint="left_wrist_roll_joint"/>
+    <jointpos name="right_shoulder_pitch_joint_pos" joint="right_shoulder_pitch_joint"/>
+    <jointvel name="right_shoulder_pitch_joint_vel" joint="right_shoulder_pitch_joint"/>
+    <jointpos name="right_shoulder_roll_joint_pos" joint="right_shoulder_roll_joint"/>
+    <jointvel name="right_shoulder_roll_joint_vel" joint="right_shoulder_roll_joint"/>
+    <jointpos name="right_shoulder_yaw_joint_pos" joint="right_shoulder_yaw_joint"/>
+    <jointvel name="right_shoulder_yaw_joint_vel" joint="right_shoulder_yaw_joint"/>
+    <jointpos name="right_elbow_joint_pos" joint="right_elbow_joint"/>
+    <jointvel name="right_elbow_joint_vel" joint="right_elbow_joint"/>
+    <jointpos name="right_wrist_roll_joint_pos" joint="right_wrist_roll_joint"/>
+    <jointvel name="right_wrist_roll_joint_vel" joint="right_wrist_roll_joint"/>
+    <actuatorfrc name="left_hip_pitch_joint_frc" actuator="left_hip_pitch_joint"/>
+    <actuatorfrc name="left_hip_roll_joint_frc" actuator="left_hip_roll_joint"/>
+    <actuatorfrc name="left_hip_yaw_joint_frc" actuator="left_hip_yaw_joint"/>
+    <actuatorfrc name="left_knee_joint_frc" actuator="left_knee_joint"/>
+    <actuatorfrc name="left_ankle_pitch_joint_frc" actuator="left_ankle_pitch_joint"/>
+    <actuatorfrc name="left_ankle_roll_joint_frc" actuator="left_ankle_roll_joint"/>
+    <actuatorfrc name="right_hip_pitch_joint_frc" actuator="right_hip_pitch_joint"/>
+    <actuatorfrc name="right_hip_roll_joint_frc" actuator="right_hip_roll_joint"/>
+    <actuatorfrc name="right_hip_yaw_joint_frc" actuator="right_hip_yaw_joint"/>
+    <actuatorfrc name="right_knee_joint_frc" actuator="right_knee_joint"/>
+    <actuatorfrc name="right_ankle_pitch_joint_frc" actuator="right_ankle_pitch_joint"/>
+    <actuatorfrc name="right_ankle_roll_joint_frc" actuator="right_ankle_roll_joint"/>
+    <actuatorfrc name="waist_yaw_joint_frc" actuator="waist_yaw_joint"/>
+    <actuatorfrc name="left_shoulder_pitch_joint_frc" actuator="left_shoulder_pitch_joint"/>
+    <actuatorfrc name="left_shoulder_roll_joint_frc" actuator="left_shoulder_roll_joint"/>
+    <actuatorfrc name="left_shoulder_yaw_joint_frc" actuator="left_shoulder_yaw_joint"/>
+    <actuatorfrc name="left_elbow_joint_frc" actuator="left_elbow_joint"/>
+    <actuatorfrc name="left_wrist_roll_joint_frc" actuator="left_wrist_roll_joint"/>
+    <actuatorfrc name="right_shoulder_pitch_joint_frc" actuator="right_shoulder_pitch_joint"/>
+    <actuatorfrc name="right_shoulder_roll_joint_frc" actuator="right_shoulder_roll_joint"/>
+    <actuatorfrc name="right_shoulder_yaw_joint_frc" actuator="right_shoulder_yaw_joint"/>
+    <actuatorfrc name="right_elbow_joint_frc" actuator="right_elbow_joint"/>
+    <actuatorfrc name="right_wrist_roll_joint_frc" actuator="right_wrist_roll_joint"/>
+    <touch name="left_foot_touch" site="left_foot"/>
+    <touch name="right_foot_touch" site="right_foot"/>
+  </sensor>
+
+  <keyframe>
+    <key name="stand" qpos="0 0 1.02 1 0 0 0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0" ctrl="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"/>
+  </keyframe>
+</mujoco>
