@@ -5,7 +5,7 @@
        Joint values are dropbear-semantic-v1 angles (docs/CONTRACTS.md section 2); see dropbear_serial.json
        and docs/SERIAL_MODEL_AND_GMR.md for what is exact and what is fitted. Do not edit by hand.
   -->
-  <!-- HW SURROGATE VARIANT (cem6_2026_10_16): written by tools/export_serial_hw.py from dropbear_serial.xml. Joint armature, actuatorfrcrange and the position servos are mapped from hw_motor_specs through J = dm/ds at the stand (effort = sum|J| x PEAK; kp/kd = sum J^2 x HW_GAINS). Kinematics and masses are unchanged. Do not edit by hand. -->
+  <!-- HW SURROGATE VARIANT (cem6_2026_10_16): written by tools/export_serial_hw.py from dropbear_serial.xml. Joint armature, actuatorfrcrange and the position servos are mapped from hw_motor_specs through J = dm/ds at the stand (effort = sum|J| x PEAK; kp/kd = sum J^2 x HW_GAINS). Kinematics unchanged; masses carry this profile's motor swap (-4.62 kg, per body in the .json mass_offsets_kg). Do not edit by hand. -->
   <compiler angle="radian" inertiafromgeom="false" autolimits="true" meshdir="meshes"/>
   <option timestep="0.005" integrator="implicitfast"/>
   <default>
@@ -43,7 +43,7 @@
   <worldbody>
     <body name="pelvis" pos="0 0 0.98568714">
       <freejoint name="floating_base_joint"/>
-      <inertial pos="-0.05276259 0.00117719 0.32691659" mass="25.614368" fullinertia="1.28768434 1.263139055 0.325192407 -0.000254852 -0.070223642 -0.000599618"/>
+      <inertial pos="-0.05276259 0.00117719 0.32691659" mass="24.074368" fullinertia="1.21026553 1.18719597 0.305641024 -0.000239529659 -0.0660016206 -0.000563567463"/>
       <geom name="torso" class="collision" type="box" pos="-0.03122862 0.00000201 0.33522061" size="0.1734605 0.1745 0.310906"/>
       <geom name="mesh_pelvis" class="visual" type="mesh" mesh="mesh_pelvis" group="1" rgba="0.55 0.57 0.62 1"/>
       <site name="usd_world" pos="-0.04135712 0.06972201 -1.11235639" quat="1 0 0 0"/>
@@ -54,7 +54,7 @@
           <inertial pos="0 0 0" mass="0.010000" fullinertia="0.00001 0.00001 0.00001 0 0 0"/>
           <joint name="left_hip_roll" axis="1 0 0" range="-0.497732548 0.793191191" armature="0.06249" actuatorfrcrange="-80.17 80.17"/>
           <body name="left_hip_yaw_link" pos="-0.00065675 -0.00663526 -0.07579357">
-            <inertial pos="-0.02605913 0.04554609 -0.09173485" mass="5.768055" fullinertia="0.062462836 0.074072299 0.023644899 0.00014812 -0.001910969 0.00100805"/>
+            <inertial pos="-0.02605913 0.04554609 -0.09173485" mass="4.228055" fullinertia="0.0457860242 0.0542959029 0.0173320007 0.000108573775 -0.0014007637 0.000738913003"/>
             <joint name="left_hip_yaw" axis="0 0 1" range="-0.665783781 0.660981186" armature="0.02941" actuatorfrcrange="-61.01 61.01"/>
             <geom name="left_hip_yaw_vis" class="visual" type="capsule" size="0.045" fromto="0.00065675 0.02092872 0 0.00422368 0.02043955 -0.58037997"/>
             <geom name="mesh_left_hip_yaw_link" class="visual" type="mesh" mesh="mesh_left_hip_yaw_link" group="1" rgba="0.55 0.57 0.62 1"/>
@@ -89,7 +89,7 @@
           <inertial pos="0 0 0" mass="0.010000" fullinertia="0.00001 0.00001 0.00001 0 0 0"/>
           <joint name="right_hip_roll" axis="1 0 0" range="-0.790069303 0.494695399" armature="0.06260" actuatorfrcrange="-80.33 80.33"/>
           <body name="right_hip_yaw_link" pos="0.00053521 0.00701623 -0.07510265">
-            <inertial pos="-0.02718943 -0.04571627 -0.09154041" mass="5.776350" fullinertia="0.062687711 0.074531727 0.023406176 -0.000110081 -0.001912859 -0.001710632"/>
+            <inertial pos="-0.02718943 -0.04571627 -0.09154041" mass="4.236350" fullinertia="0.045974895 0.0546612448 0.0171659878 -8.07329273e-05 -0.00140288248 -0.00125457008"/>
             <joint name="right_hip_yaw" axis="0 0 1" range="-0.664176495 0.664058959" armature="0.02927" actuatorfrcrange="-60.39 60.39"/>
             <geom name="right_hip_yaw_vis" class="visual" type="capsule" size="0.045" fromto="-0.00053521 -0.02119021 0 0.00309152 -0.02070094 -0.57776456"/>
             <geom name="mesh_right_hip_yaw_link" class="visual" type="mesh" mesh="mesh_right_hip_yaw_link" group="1" rgba="0.55 0.57 0.62 1"/>

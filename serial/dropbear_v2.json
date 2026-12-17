@@ -4,6 +4,17 @@
  "map": "final_2026_11_29",
  "profile": "hw_final",
  "method": "J = dm/ds at standing_semantic_pos; effort = sum|J| x peak|rated; velocity = min no_load/|J|; armature = sum J^2 rotor N^2; kp/kd = sum J^2 HW_GAINS",
+ "mass_offsets_kg": {
+  "pelvis": 0.88,
+  "left_hip_yaw_link": -0.36,
+  "right_hip_yaw_link": -0.36,
+  "left_shoulder_roll_link": 0.69,
+  "right_shoulder_roll_link": 0.69,
+  "left_knee_link": 0.22,
+  "right_knee_link": 0.22,
+  "left_shoulder_yaw_link": 0.69,
+  "right_shoulder_yaw_link": 0.69
+ },
  "joints": {
   "left_hip_pitch": {
    "effort_peak": 141.18653536184797,

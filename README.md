@@ -22,8 +22,9 @@ python serial/check.py                                 # load all three, hold th
 
 These are **serial** models: the robot's 27 closed loops (knee and elbow four-bars, the parallel ankle, the head's
 Stewart platform) are collapsed into 22 actuated joints, so any simulator that takes a tree can load them. Each version
-sets the joint armature, effort limits and position servos from its motors' datasheets; kinematics and masses are
-the CAD's (56.2 kg) in all three. The full closed-loop plant, with the motor-twin dynamics the policies are trained on,
+sets the joint armature, effort limits and position servos from its motors' datasheets; kinematics are the CAD's in all
+three. Masses are the CAD's (56.2 kg) with each version's motor swap on the stator bodies: v2 59.5 kg, v1.1 51.6 kg,
+v1 56.2 kg. The full closed-loop plant, with the motor-twin dynamics the policies are trained on,
 is the USD in [dropbear-wbc](https://github.com/Hyperspawn/dropbear-wbc). These files are generated there
 (`tools/export_serial_hw.py`) and copied here; `dropbear_<version>.json` lists each joint's surrogate parameters.
 
