@@ -5,7 +5,7 @@
        Joint values are dropbear-semantic-v1 angles (docs/CONTRACTS.md section 2); see dropbear_serial.json
        and docs/SERIAL_MODEL_AND_GMR.md for what is exact and what is fitted. Do not edit by hand.
   -->
-  <!-- HW SURROGATE VARIANT (final_2026_11_29): written by tools/export_serial_hw.py from dropbear_serial.xml. Joint armature, actuatorfrcrange and the position servos are mapped from hw_motor_specs through J = dm/ds at the stand (effort = sum|J| x PEAK; kp/kd = sum J^2 x HW_GAINS). Kinematics and masses are unchanged. Do not edit by hand. -->
+  <!-- HW SURROGATE VARIANT (final_2026_11_29): written by tools/export_serial_hw.py from dropbear_serial.xml. Joint armature, actuatorfrcrange and the position servos are mapped from hw_motor_specs through J = dm/ds at the stand (effort = sum|J| x PEAK; kp/kd = sum J^2 x HW_GAINS). Kinematics unchanged; masses carry this profile's motor swap (+3.36 kg, per body in the .json mass_offsets_kg). Do not edit by hand. -->
   <compiler angle="radian" inertiafromgeom="false" autolimits="true" meshdir="meshes"/>
   <option timestep="0.005" integrator="implicitfast"/>
   <default>
@@ -43,7 +43,7 @@
   <worldbody>
     <body name="pelvis" pos="0 0 0.98568714">
       <freejoint name="floating_base_joint"/>
-      <inertial pos="-0.05276259 0.00117719 0.32691659" mass="25.614368" fullinertia="1.28768434 1.263139055 0.325192407 -0.000254852 -0.070223642 -0.000599618"/>
+      <inertial pos="-0.05276259 0.00117719 0.32691659" mass="26.494368" fullinertia="1.33192366 1.3065351 0.336364626 -0.000263607623 -0.0726362256 -0.000620218307"/>
       <geom name="torso" class="collision" type="box" pos="-0.03122862 0.00000201 0.33522061" size="0.1734605 0.1745 0.310906"/>
       <geom name="mesh_pelvis" class="visual" type="mesh" mesh="mesh_pelvis" group="1" rgba="0.55 0.57 0.62 1"/>
       <site name="usd_world" pos="-0.04135712 0.06972201 -1.11235639" quat="1 0 0 0"/>
@@ -54,13 +54,13 @@
           <inertial pos="0 0 0" mass="0.010000" fullinertia="0.00001 0.00001 0.00001 0 0 0"/>
           <joint name="left_hip_roll" axis="1 0 0" range="-0.497732548 0.793191191" armature="0.05758" actuatorfrcrange="-134.26 134.26"/>
           <body name="left_hip_yaw_link" pos="-0.00065675 -0.00663526 -0.07579357">
-            <inertial pos="-0.02605913 0.04554609 -0.09173485" mass="5.768055" fullinertia="0.062462836 0.074072299 0.023644899 0.00014812 -0.001910969 0.00100805"/>
+            <inertial pos="-0.02605913 0.04554609 -0.09173485" mass="5.408055" fullinertia="0.0585643605 0.0694492454 0.0221691565 0.000138875428 -0.00179170023 0.000945134858"/>
             <joint name="left_hip_yaw" axis="0 0 1" range="-0.665783781 0.660981186" armature="0.05777" actuatorfrcrange="-152.41 152.41"/>
             <geom name="left_hip_yaw_vis" class="visual" type="capsule" size="0.045" fromto="0.00065675 0.02092872 0 0.00422368 0.02043955 -0.58037997"/>
             <geom name="mesh_left_hip_yaw_link" class="visual" type="mesh" mesh="mesh_left_hip_yaw_link" group="1" rgba="0.55 0.57 0.62 1"/>
             <site name="usd_LL_RMD_X10_S2_MIR4__3_Stator_1" pos="0.00065675 0.02092872 0" quat="0.7652583177 0.6435566342 0.0145207276 -0.0019272306"/>
             <body name="left_knee_link" pos="0.08274892 0.00090455 -0.57988091" quat="0.996250507971 -0.08594608307 0 0.009909398183">
-              <inertial pos="-0.08756693 0.0402031 -0.05707866" mass="3.497937" fullinertia="0.083033605 0.084118731 0.007456186 0.000003451 -0.005914893 0.003904969"/>
+              <inertial pos="-0.08756693 0.0402031 -0.05707866" mass="3.717937" fullinertia="0.0882559384 0.0894093125 0.00792513696 3.66804793e-06 -0.00628690555 0.00415056896"/>
               <joint name="left_knee" axis="0 1 0" range="-0.084924409 0.823478274" armature="0.02106" actuatorfrcrange="-94.89 94.89"/>
               <geom name="left_knee_vis" class="visual" type="capsule" size="0.040" fromto="-0.07812327 0.02087846 0.00298738 -0.07549838 0.07795782 -0.32728994"/>
               <geom name="mesh_left_knee_link" class="visual" type="mesh" mesh="mesh_left_knee_link" group="1" rgba="0.55 0.57 0.62 1"/>
@@ -89,13 +89,13 @@
           <inertial pos="0 0 0" mass="0.010000" fullinertia="0.00001 0.00001 0.00001 0 0 0"/>
           <joint name="right_hip_roll" axis="1 0 0" range="-0.790069303 0.494695399" armature="0.05770" actuatorfrcrange="-134.61 134.61"/>
           <body name="right_hip_yaw_link" pos="0.00053521 0.00701623 -0.07510265">
-            <inertial pos="-0.02718943 -0.04571627 -0.09154041" mass="5.776350" fullinertia="0.062687711 0.074531727 0.023406176 -0.000110081 -0.001912859 -0.001710632"/>
+            <inertial pos="-0.02718943 -0.04571627 -0.09154041" mass="5.416350" fullinertia="0.0587808189 0.0698866792 0.0219474307 -0.000103220412 -0.00179364371 -0.00160402012"/>
             <joint name="right_hip_yaw" axis="0 0 1" range="-0.664176495 0.664058959" armature="0.05763" actuatorfrcrange="-151.40 151.40"/>
             <geom name="right_hip_yaw_vis" class="visual" type="capsule" size="0.045" fromto="-0.00053521 -0.02119021 0 0.00309152 -0.02070094 -0.57776456"/>
             <geom name="mesh_right_hip_yaw_link" class="visual" type="mesh" mesh="mesh_right_hip_yaw_link" group="1" rgba="0.55 0.57 0.62 1"/>
             <site name="usd_RL_RMD_X10_S2_MIR4__3_Stator_1" pos="-0.00053521 -0.02119021 0" quat="0.6435574901 0.7652608871 0.0016889947 -0.0143763311"/>
             <body name="right_knee_link" pos="0.08180791 -0.00163093 -0.57725429" quat="0.996249792354 0.085949502474 0 -0.009951595772">
-              <inertial pos="-0.0875803 -0.04020399 -0.05975266" mass="3.497937" fullinertia="0.083019384 0.084114273 0.007465708 -0.000689239 -0.005962921 -0.009354553"/>
+              <inertial pos="-0.0875803 -0.04020399 -0.05975266" mass="3.717937" fullinertia="0.0882408229 0.0894045741 0.00793525784 -0.000732588146 -0.00633795423 -0.00994290026"/>
               <joint name="right_knee" axis="0 1 0" range="-0.085897619 0.838013749" armature="0.02053" actuatorfrcrange="-93.69 93.69"/>
               <geom name="right_knee_vis" class="visual" type="capsule" size="0.040" fromto="-0.07832179 -0.0204327 0.00289775 -0.07562961 -0.07795807 -0.32996094"/>
               <geom name="mesh_right_knee_link" class="visual" type="mesh" mesh="mesh_right_knee_link" group="1" rgba="0.55 0.57 0.62 1"/>
@@ -122,11 +122,11 @@
         <joint name="left_shoulder_pitch" axis="0 1 0" range="-3.142279168 3.142544329" armature="0.06760" actuatorfrcrange="-170.00 170.00"/>
         <geom name="mesh_left_shoulder_pitch_link" class="visual" type="mesh" mesh="mesh_left_shoulder_pitch_link" group="1" rgba="0.55 0.57 0.62 1"/>
         <body name="left_shoulder_roll_link" pos="-0.00000004 0.05000049 0.00000014">
-          <inertial pos="-0.0291094 0.00435951 -0.01811314" mass="1.200415" fullinertia="0.002522438 0.003543962 0.002478347 -0.000125576 0.000502998 0.000234063"/>
+          <inertial pos="-0.0291094 0.00435951 -0.01811314" mass="1.890415" fullinertia="0.00397233843 0.00558103566 0.00390290387 -0.000197757237 0.000792121861 0.000368602697"/>
           <joint name="left_shoulder_roll" axis="1 0 0" range="-0.174579373 3.141632264" armature="0.05768" actuatorfrcrange="-120.00 120.00"/>
           <geom name="mesh_left_shoulder_roll_link" class="visual" type="mesh" mesh="mesh_left_shoulder_roll_link" group="1" rgba="0.55 0.57 0.62 1"/>
           <body name="left_shoulder_yaw_link" pos="0.00000109 0.01399955 -0.00000014">
-            <inertial pos="0.00151562 0.00606547 -0.17773896" mass="1.837935" fullinertia="0.013360456 0.014018546 0.003832121 0.000387625 0.001273172 -0.001671003"/>
+            <inertial pos="0.00151562 0.00606547 -0.17773896" mass="2.527935" fullinertia="0.0183762561 0.0192814072 0.00527078096 0.000533147693 0.00175114792 -0.00229833317"/>
             <joint name="left_shoulder_yaw" axis="0 0 1" range="-3.142285232 3.142545149" armature="0.02754" actuatorfrcrange="-25.00 25.00"/>
             <geom name="left_shoulder_yaw_vis" class="visual" type="capsule" size="0.035" fromto="0 0 0 0.02324603 -0.00899997 -0.29754745"/>
             <geom name="mesh_left_shoulder_yaw_link" class="visual" type="mesh" mesh="mesh_left_shoulder_yaw_link" group="1" rgba="0.55 0.57 0.62 1"/>
@@ -153,11 +153,11 @@
         <joint name="right_shoulder_pitch" axis="0 1 0" range="-3.14257849 3.142314566" armature="0.06760" actuatorfrcrange="-170.01 170.01"/>
         <geom name="mesh_right_shoulder_pitch_link" class="visual" type="mesh" mesh="mesh_right_shoulder_pitch_link" group="1" rgba="0.55 0.57 0.62 1"/>
         <body name="right_shoulder_roll_link" pos="-0.00000116 -0.05000024 0.00000005">
-          <inertial pos="-0.0291094 -0.00435976 -0.01811298" mass="1.200415" fullinertia="0.002522439 0.003543962 0.002478347 0.000121408 0.000502998 -0.000248063"/>
+          <inertial pos="-0.0291094 -0.00435976 -0.01811298" mass="1.890415" fullinertia="0.00397234 0.00558103566 0.00390290387 0.000191193466 0.000792121861 -0.000390649914"/>
           <joint name="right_shoulder_roll" axis="1 0 0" range="-3.141644782 0.17458373" armature="0.05768" actuatorfrcrange="-120.00 120.00"/>
           <geom name="mesh_right_shoulder_roll_link" class="visual" type="mesh" mesh="mesh_right_shoulder_roll_link" group="1" rgba="0.55 0.57 0.62 1"/>
           <body name="right_shoulder_yaw_link" pos="0.00000118 -0.01400002 0.00000014">
-            <inertial pos="0.00150219 -0.00606527 -0.17776347" mass="1.837935" fullinertia="0.013406779 0.014024188 0.003791443 0.000366114 0.001269261 -0.002482858"/>
+            <inertial pos="0.00150219 -0.00606527 -0.17776347" mass="2.527935" fullinertia="0.0184399698 0.0192891673 0.00521483157 0.000503561004 0.00174576865 -0.00341497585"/>
             <joint name="right_shoulder_yaw" axis="0 0 1" range="-3.142154812 3.142366632" armature="0.02754" actuatorfrcrange="-25.00 25.00"/>
             <geom name="right_shoulder_yaw_vis" class="visual" type="capsule" size="0.035" fromto="0 0 0 0.02339266 0.0090002 -0.29860348"/>
             <geom name="mesh_right_shoulder_yaw_link" class="visual" type="mesh" mesh="mesh_right_shoulder_yaw_link" group="1" rgba="0.55 0.57 0.62 1"/>

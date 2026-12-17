@@ -4,6 +4,11 @@
  "map": "cem6_2026_10_16",
  "profile": "hw_cem6",
  "method": "J = dm/ds at standing_semantic_pos; effort = sum|J| x peak|rated; velocity = min no_load/|J|; armature = sum J^2 rotor N^2; kp/kd = sum J^2 HW_GAINS",
+ "mass_offsets_kg": {
+  "pelvis": -1.54,
+  "left_hip_yaw_link": -1.54,
+  "right_hip_yaw_link": -1.54
+ },
  "joints": {
   "left_hip_pitch": {
    "effort_peak": 82.14945815301346,
